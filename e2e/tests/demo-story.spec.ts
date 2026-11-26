@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { CRAWL_URL, DASHBOARD, SHOP, SHOP_ORIGIN, shot } from "./env";
+import { CRAWL_URL, DASHBOARD, REAL_LLM, SHOP, SHOP_ORIGIN, settled, shot } from "./env";
 
 // The demo story: onboard "Demo Outdoor Shop" -> widget conversation -> recommendation ->
 // add to cart -> checkout -> the dashboard funnel shows the conversation.
@@ -39,8 +39,10 @@ test("demo story in text mode, then the dashboard funnel", async ({ page, contex
   await shop.getByTestId("vsa-launcher").click();
   await shop.getByTestId("vsa-input").fill("I need a light tent for two people under ¥30,000");
   await shop.getByTestId("vsa-send").click();
-  await expect(shop.getByTestId("vsa-card")).toHaveCount(3, { timeout: 30_000 });
-  await expect(shop.getByTestId("vsa-card").first()).toContainText("Tent");
+  if (REAL_LLM) await expect(shop.getByTestId("vsa-card").first()).toBeVisible({ timeout: 90_000 });
+  else await expect(shop.getByTestId("vsa-card")).toHaveCount(3, { timeout: 30_000 });
+  await settled(shop);
+  await expect(shop.getByTestId("vsa-card").first()).toContainText(/tent/i);
   await shot(shop, "04-widget-recommendations");
 
   // add to cart (button), then drawer
@@ -54,7 +56,8 @@ test("demo story in text mode, then the dashboard funnel", async ({ page, contex
   // F4: checkout through the agent
   await shop.getByTestId("vsa-input").fill("I will take it, checkout please");
   await shop.getByTestId("vsa-send").click();
-  await expect(shop.getByTestId("vsa-messages")).toContainText("starting checkout", { timeout: 30_000 });
+  await settled(shop); // real LLM wording varies; the funnel below proves checkout started
+  if (!REAL_LLM) await expect(shop.getByTestId("vsa-messages")).toContainText("starting checkout");
 
   // F6: analytics funnel 1/1/1/1
   await page.goto(`${DASHBOARD}/dashboard`);
@@ -65,7 +68,7 @@ test("demo story in text mode, then the dashboard funnel", async ({ page, contex
   await shot(page, "06-funnel");
 
   await page.getByTestId("conversations").getByRole("link").first().click();
-  await expect(page.getByTestId("transcript")).toContainText("search_products → recommend");
+  await expect(page.getByTestId("transcript")).toContainText(REAL_LLM ? "recommend" : "search_products → recommend");
   await shot(page, "07-transcript");
 });
 
@@ -104,6 +107,7 @@ test("voice mode: mic button feeds a transcript into the conversation", async ({
   await expect(shop.getByTestId("vsa-mic")).toContainText("Listening");
   await shot(shop, "09-widget-voice-listening");
   await expect(shop.getByTestId("vsa-msg-user").last()).toContainText("warm sleeping bag", { timeout: 10_000 });
-  await expect(shop.getByTestId("vsa-card").first()).toBeVisible({ timeout: 30_000 });
+  await expect(shop.getByTestId("vsa-card").first()).toBeVisible({ timeout: 90_000 });
+  await settled(shop);
   await shot(shop, "10-widget-voice-result");
 });

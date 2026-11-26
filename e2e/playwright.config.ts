@@ -5,7 +5,7 @@ const proof = process.env.PROOF_DIR ?? "../proof/phase1-local";
 
 export default defineConfig({
   testDir: "./tests",
-  timeout: 120_000,
+  timeout: 240_000,
   workers: 1,
   retries: 0,
   reporter: [
