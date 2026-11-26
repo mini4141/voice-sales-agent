@@ -6,7 +6,7 @@ RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends build-e
 COPY Gemfile Gemfile.lock ./
 RUN bundle install --jobs 4 && rm -rf ~/.bundle/cache
 COPY . .
-RUN chmod +x bin/* && useradd -u 10001 -m rails && chown -R rails /app/log /app/tmp
+RUN mkdir -p log tmp && chmod +x bin/* && useradd -u 10001 -m rails && chown -R rails /app/log /app/tmp
 USER rails
 EXPOSE 3000
 ENTRYPOINT ["/app/bin/docker-entrypoint"]
