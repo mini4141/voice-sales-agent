@@ -1,0 +1,2 @@
+{"time":"2026-11-26T20:43:04.761484191Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:ebece70bd0099e77","query":"I need a light tent for two people under ¥30,000"}
+{"time":"2026-11-26T20:43:22.41630822Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:2:71eb0f516751a120","query":"show me a warm sleeping bag"}

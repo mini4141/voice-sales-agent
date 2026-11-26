@@ -1,0 +1,3189 @@
+== scale ECS services to 0 ==
+scaled scraper to 0
+scaled dashboard to 0
+scaled conversation to 0
+scaled mock-shopify to 0
+scaled demo-shop to 0
+scaled bff to 0
+scaled otel-collector to 0
+scaled recommender to 0
+== empty the widget S3 bucket ==
+{
+    "BucketArn": "arn:aws:s3:::voice-sales-agent-widget-9255036a",
+    "BucketRegion": "ap-southeast-2",
+    "AccessPointAlias": false
+}
+emptied voice-sales-agent-widget-9255036a
+== delete ECR images ==
+emptied voice-sales-agent/otel-collector
+emptied voice-sales-agent/recommender
+emptied voice-sales-agent/scraper
+emptied voice-sales-agent/dashboard
+emptied voice-sales-agent/demo-shop
+emptied voice-sales-agent/bff
+emptied voice-sales-agent/conversation
+emptied voice-sales-agent/mock-shopify
+== terraform destroy ==
+random_id.suffix: Refreshing state... [id=klUDag]
+random_password.ar_salt: Refreshing state... [id=none]
+random_password.secret_key_base: Refreshing state... [id=none]
+random_password.jwt: Refreshing state... [id=none]
+random_password.ar_deterministic: Refreshing state... [id=none]
+random_password.service_token: Refreshing state... [id=none]
+random_password.ar_primary: Refreshing state... [id=none]
+random_password.webhook: Refreshing state... [id=none]
+random_password.db: Refreshing state... [id=none]
+data.aws_availability_zones.az: Reading...
+data.aws_iam_policy_document.ecs_assume: Reading...
+aws_vpc.main: Refreshing state... [id=vpc-0c492d3dc4556f3f1]
+aws_ecr_repository.repo["conversation"]: Refreshing state... [id=voice-sales-agent/conversation]
+aws_ecs_cluster.main: Refreshing state... [id=arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:cluster/voice-sales-agent]
+aws_ecr_repository.repo["mock-shopify"]: Refreshing state... [id=voice-sales-agent/mock-shopify]
+aws_ecr_repository.repo["bff"]: Refreshing state... [id=voice-sales-agent/bff]
+data.aws_caller_identity.me: Reading...
+aws_s3_bucket.widget: Refreshing state... [id=voice-sales-agent-widget-9255036a]
+data.aws_iam_policy_document.ecs_assume: Read complete after 0s [id=1077804475]
+aws_ecr_repository.repo["recommender"]: Refreshing state... [id=voice-sales-agent/recommender]
+aws_ecr_repository.repo["scraper"]: Refreshing state... [id=voice-sales-agent/scraper]
+data.aws_caller_identity.me: Read complete after 0s [id=<ACCOUNT_ID>]
+aws_ecr_repository.repo["otel-collector"]: Refreshing state... [id=voice-sales-agent/otel-collector]
+aws_ecr_repository.repo["dashboard"]: Refreshing state... [id=voice-sales-agent/dashboard]
+data.aws_availability_zones.az: Read complete after 2s [id=ap-southeast-2]
+aws_ecr_repository.repo["demo-shop"]: Refreshing state... [id=voice-sales-agent/demo-shop]
+aws_iam_role.execution: Refreshing state... [id=voice-sales-agent-exec-a002626626d39f94362024b6fd]
+aws_iam_role.collector: Refreshing state... [id=voice-sales-agent-adot-2765b6289797ef98be4392ccb0]
+aws_iam_role.app: Refreshing state... [id=voice-sales-agent-app-560ae1a4e330ee5efa40c14f83]
+aws_iam_role_policy_attachment.collector_xray: Refreshing state... [id=voice-sales-agent-adot-2765b6289797ef98be4392ccb0/arn:aws:iam::aws:policy/AWSXRayDaemonWriteAccess]
+aws_iam_role_policy_attachment.execution: Refreshing state... [id=voice-sales-agent-exec-a002626626d39f94362024b6fd/arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy]
+aws_iam_role_policy.app: Refreshing state... [id=voice-sales-agent-app-560ae1a4e330ee5efa40c14f83:terraform-654b02b11bae42486240d7503b]
+aws_service_discovery_private_dns_namespace.ns: Refreshing state... [id=ns-wgig3e22nvrdjxhs]
+aws_subnet.public[0]: Refreshing state... [id=subnet-07ad6cd0a74d813d7]
+aws_internet_gateway.igw: Refreshing state... [id=igw-03d69dc6647c952ac]
+aws_lb_target_group.tg["demo-shop"]: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:targetgroup/voice-sales-agent-demo-shop/7b316915bd9e0b10]
+aws_lb_target_group.tg["dashboard"]: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:targetgroup/voice-sales-agent-dashboard/90631249adff8784]
+aws_lb_target_group.tg["bff"]: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:targetgroup/voice-sales-agent-bff/bcfb7d3ca7cc99c9]
+aws_security_group.alb: Refreshing state... [id=sg-0b80a60b39e34cdd3]
+aws_subnet.public[1]: Refreshing state... [id=subnet-074dc9dbcee769f8a]
+aws_route_table.public: Refreshing state... [id=rtb-0441aa702c32bcf4c]
+aws_s3_bucket_public_access_block.widget: Refreshing state... [id=voice-sales-agent-widget-9255036a]
+aws_elasticache_subnet_group.cache: Refreshing state... [id=voice-sales-agent]
+aws_db_subnet_group.db: Refreshing state... [id=voice-sales-agent]
+aws_security_group.app: Refreshing state... [id=sg-0d61232807e37926f]
+aws_lb.main: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:loadbalancer/app/voice-sales-agent/d3564ffbe7acffcd]
+aws_security_group.db: Refreshing state... [id=sg-086cdbcae14f08db6]
+aws_security_group.cache: Refreshing state... [id=sg-07b5a43eed17f5047]
+aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-088d0130cba830759]
+aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-06011adc8d2ecc3a3]
+aws_db_instance.pg: Refreshing state... [id=db-FMBSUGRQMJHDSFHF6ED6CWSDGE]
+aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:listener/app/voice-sales-agent/d3564ffbe7acffcd/a7d571922218ce38]
+aws_elasticache_cluster.redis: Refreshing state... [id=voice-sales-agent]
+aws_service_discovery_service.svc["demo-shop"]: Refreshing state... [id=srv-xkmeap6sqvcravpp]
+aws_cloudwatch_log_group.svc["demo-shop"]: Refreshing state... [id=/voice-sales-agent/demo-shop]
+aws_service_discovery_service.svc["scraper"]: Refreshing state... [id=srv-nz7b76nmil7xp2az]
+aws_service_discovery_service.svc["otel-collector"]: Refreshing state... [id=srv-nmi5ysr46n6s43bv]
+aws_service_discovery_service.svc["bff"]: Refreshing state... [id=srv-6hh6ftutcxzdgkdh]
+aws_service_discovery_service.svc["recommender"]: Refreshing state... [id=srv-teyfqvrjv4yltyrz]
+aws_service_discovery_service.svc["dashboard"]: Refreshing state... [id=srv-a7uzvk6pgmrjte2f]
+aws_service_discovery_service.svc["mock-shopify"]: Refreshing state... [id=srv-f2flwtjvwhw2ppha]
+aws_service_discovery_service.svc["conversation"]: Refreshing state... [id=srv-s2eetlwczwbwwdjl]
+aws_cloudwatch_log_group.svc["mock-shopify"]: Refreshing state... [id=/voice-sales-agent/mock-shopify]
+aws_cloudwatch_log_group.svc["otel-collector"]: Refreshing state... [id=/voice-sales-agent/otel-collector]
+aws_cloudwatch_log_group.svc["recommender"]: Refreshing state... [id=/voice-sales-agent/recommender]
+aws_cloudwatch_log_group.svc["scraper"]: Refreshing state... [id=/voice-sales-agent/scraper]
+aws_cloudwatch_log_group.svc["conversation"]: Refreshing state... [id=/voice-sales-agent/conversation]
+aws_cloudwatch_log_group.svc["dashboard"]: Refreshing state... [id=/voice-sales-agent/dashboard]
+aws_cloudwatch_log_group.svc["bff"]: Refreshing state... [id=/voice-sales-agent/bff]
+aws_lb_listener_rule.bff: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:listener-rule/app/voice-sales-agent/d3564ffbe7acffcd/a7d571922218ce38/8a6bc652a2ee64a4]
+aws_lb_listener_rule.shop: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:listener-rule/app/voice-sales-agent/d3564ffbe7acffcd/a7d571922218ce38/95d61cde2ba393fb]
+aws_lb_listener_rule.dashboard: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:listener-rule/app/voice-sales-agent/d3564ffbe7acffcd/a7d571922218ce38/defacb75a76a8f68]
+aws_ecs_task_definition.svc["recommender"]: Refreshing state... [id=voice-sales-agent-recommender]
+aws_ecs_task_definition.svc["dashboard"]: Refreshing state... [id=voice-sales-agent-dashboard]
+aws_ecs_task_definition.svc["bff"]: Refreshing state... [id=voice-sales-agent-bff]
+aws_ecs_task_definition.svc["scraper"]: Refreshing state... [id=voice-sales-agent-scraper]
+aws_ecs_task_definition.svc["conversation"]: Refreshing state... [id=voice-sales-agent-conversation]
+aws_ecs_task_definition.svc["mock-shopify"]: Refreshing state... [id=voice-sales-agent-mock-shopify]
+aws_ecs_task_definition.svc["demo-shop"]: Refreshing state... [id=voice-sales-agent-demo-shop]
+aws_ecs_task_definition.svc["otel-collector"]: Refreshing state... [id=voice-sales-agent-otel-collector]
+aws_ecs_service.svc["otel-collector"]: Refreshing state... [id=arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/otel-collector]
+aws_ecs_service.svc["bff"]: Refreshing state... [id=arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/bff]
+aws_ecs_service.svc["demo-shop"]: Refreshing state... [id=arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/demo-shop]
+aws_ecs_service.svc["scraper"]: Refreshing state... [id=arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/scraper]
+aws_ecs_service.svc["dashboard"]: Refreshing state... [id=arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/dashboard]
+aws_ecs_service.svc["conversation"]: Refreshing state... [id=arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/conversation]
+aws_ecs_service.svc["mock-shopify"]: Refreshing state... [id=arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/mock-shopify]
+aws_ecs_service.svc["recommender"]: Refreshing state... [id=arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/recommender]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_cloudwatch_log_group.svc["bff"] will be destroyed
+  - resource "aws_cloudwatch_log_group" "svc" {
+      - arn                         = "arn:aws:logs:ap-southeast-2:<ACCOUNT_ID>:log-group:/voice-sales-agent/bff" -> null
+      - deletion_protection_enabled = false -> null
+      - id                          = "/voice-sales-agent/bff" -> null
+      - log_group_class             = "STANDARD" -> null
+      - name                        = "/voice-sales-agent/bff" -> null
+      - region                      = "ap-southeast-2" -> null
+      - retention_in_days           = 1 -> null
+      - skip_destroy                = false -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_cloudwatch_log_group.svc["conversation"] will be destroyed
+  - resource "aws_cloudwatch_log_group" "svc" {
+      - arn                         = "arn:aws:logs:ap-southeast-2:<ACCOUNT_ID>:log-group:/voice-sales-agent/conversation" -> null
+      - deletion_protection_enabled = false -> null
+      - id                          = "/voice-sales-agent/conversation" -> null
+      - log_group_class             = "STANDARD" -> null
+      - name                        = "/voice-sales-agent/conversation" -> null
+      - region                      = "ap-southeast-2" -> null
+      - retention_in_days           = 1 -> null
+      - skip_destroy                = false -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_cloudwatch_log_group.svc["dashboard"] will be destroyed
+  - resource "aws_cloudwatch_log_group" "svc" {
+      - arn                         = "arn:aws:logs:ap-southeast-2:<ACCOUNT_ID>:log-group:/voice-sales-agent/dashboard" -> null
+      - deletion_protection_enabled = false -> null
+      - id                          = "/voice-sales-agent/dashboard" -> null
+      - log_group_class             = "STANDARD" -> null
+      - name                        = "/voice-sales-agent/dashboard" -> null
+      - region                      = "ap-southeast-2" -> null
+      - retention_in_days           = 1 -> null
+      - skip_destroy                = false -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_cloudwatch_log_group.svc["demo-shop"] will be destroyed
+  - resource "aws_cloudwatch_log_group" "svc" {
+      - arn                         = "arn:aws:logs:ap-southeast-2:<ACCOUNT_ID>:log-group:/voice-sales-agent/demo-shop" -> null
+      - deletion_protection_enabled = false -> null
+      - id                          = "/voice-sales-agent/demo-shop" -> null
+      - log_group_class             = "STANDARD" -> null
+      - name                        = "/voice-sales-agent/demo-shop" -> null
+      - region                      = "ap-southeast-2" -> null
+      - retention_in_days           = 1 -> null
+      - skip_destroy                = false -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_cloudwatch_log_group.svc["mock-shopify"] will be destroyed
+  - resource "aws_cloudwatch_log_group" "svc" {
+      - arn                         = "arn:aws:logs:ap-southeast-2:<ACCOUNT_ID>:log-group:/voice-sales-agent/mock-shopify" -> null
+      - deletion_protection_enabled = false -> null
+      - id                          = "/voice-sales-agent/mock-shopify" -> null
+      - log_group_class             = "STANDARD" -> null
+      - name                        = "/voice-sales-agent/mock-shopify" -> null
+      - region                      = "ap-southeast-2" -> null
+      - retention_in_days           = 1 -> null
+      - skip_destroy                = false -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_cloudwatch_log_group.svc["otel-collector"] will be destroyed
+  - resource "aws_cloudwatch_log_group" "svc" {
+      - arn                         = "arn:aws:logs:ap-southeast-2:<ACCOUNT_ID>:log-group:/voice-sales-agent/otel-collector" -> null
+      - deletion_protection_enabled = false -> null
+      - id                          = "/voice-sales-agent/otel-collector" -> null
+      - log_group_class             = "STANDARD" -> null
+      - name                        = "/voice-sales-agent/otel-collector" -> null
+      - region                      = "ap-southeast-2" -> null
+      - retention_in_days           = 1 -> null
+      - skip_destroy                = false -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_cloudwatch_log_group.svc["recommender"] will be destroyed
+  - resource "aws_cloudwatch_log_group" "svc" {
+      - arn                         = "arn:aws:logs:ap-southeast-2:<ACCOUNT_ID>:log-group:/voice-sales-agent/recommender" -> null
+      - deletion_protection_enabled = false -> null
+      - id                          = "/voice-sales-agent/recommender" -> null
+      - log_group_class             = "STANDARD" -> null
+      - name                        = "/voice-sales-agent/recommender" -> null
+      - region                      = "ap-southeast-2" -> null
+      - retention_in_days           = 1 -> null
+      - skip_destroy                = false -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_cloudwatch_log_group.svc["scraper"] will be destroyed
+  - resource "aws_cloudwatch_log_group" "svc" {
+      - arn                         = "arn:aws:logs:ap-southeast-2:<ACCOUNT_ID>:log-group:/voice-sales-agent/scraper" -> null
+      - deletion_protection_enabled = false -> null
+      - id                          = "/voice-sales-agent/scraper" -> null
+      - log_group_class             = "STANDARD" -> null
+      - name                        = "/voice-sales-agent/scraper" -> null
+      - region                      = "ap-southeast-2" -> null
+      - retention_in_days           = 1 -> null
+      - skip_destroy                = false -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_db_instance.pg will be destroyed
+  - resource "aws_db_instance" "pg" {
+      - address                               = "voice-sales-agent.cjkyou6iwjjs.ap-southeast-2.rds.amazonaws.com" -> null
+      - allocated_storage                     = 20 -> null
+      - apply_immediately                     = true -> null
+      - arn                                   = "arn:aws:rds:ap-southeast-2:<ACCOUNT_ID>:db:voice-sales-agent" -> null
+      - auto_minor_version_upgrade            = true -> null
+      - availability_zone                     = "ap-southeast-2b" -> null
+      - backup_retention_period               = 0 -> null
+      - backup_target                         = "region" -> null
+      - backup_window                         = "16:35-17:05" -> null
+      - ca_cert_identifier                    = "rds-ca-rsa2048-g1" -> null
+      - copy_tags_to_snapshot                 = false -> null
+      - customer_owned_ip_enabled             = false -> null
+      - database_insights_mode                = "standard" -> null
+      - db_name                               = "vsa" -> null
+      - db_subnet_group_name                  = "voice-sales-agent" -> null
+      - dedicated_log_volume                  = false -> null
+      - delete_automated_backups              = true -> null
+      - deletion_protection                   = false -> null
+      - domain_dns_ips                        = [] -> null
+      - enabled_cloudwatch_logs_exports       = [] -> null
+      - endpoint                              = "voice-sales-agent.cjkyou6iwjjs.ap-southeast-2.rds.amazonaws.com:5432" -> null
+      - engine                                = "postgres" -> null
+      - engine_lifecycle_support              = "open-source-rds-extended-support" -> null
+      - engine_version                        = "17" -> null
+      - engine_version_actual                 = "17.9" -> null
+      - hosted_zone_id                        = "Z32T0VRHXEXS0V" -> null
+      - iam_database_authentication_enabled   = false -> null
+      - id                                    = "db-FMBSUGRQMJHDSFHF6ED6CWSDGE" -> null
+      - identifier                            = "voice-sales-agent" -> null
+      - instance_class                        = "db.t4g.micro" -> null
+      - iops                                  = 3000 -> null
+      - license_model                         = "postgresql-license" -> null
+      - listener_endpoint                     = [] -> null
+      - maintenance_window                    = "sat:18:35-sat:19:05" -> null
+      - master_user_secret                    = [] -> null
+      - max_allocated_storage                 = 0 -> null
+      - monitoring_interval                   = 0 -> null
+      - multi_az                              = false -> null
+      - multi_tenant                          = false -> null
+      - network_type                          = "IPV4" -> null
+      - option_group_name                     = "default:postgres-17" -> null
+      - parameter_group_name                  = "default.postgres17" -> null
+      - password                              = (sensitive value) -> null
+      - password_wo                           = (write-only attribute) -> null
+      - performance_insights_enabled          = false -> null
+      - performance_insights_retention_period = 0 -> null
+      - port                                  = 5432 -> null
+      - publicly_accessible                   = false -> null
+      - region                                = "ap-southeast-2" -> null
+      - replicas                              = [] -> null
+      - resource_id                           = "db-FMBSUGRQMJHDSFHF6ED6CWSDGE" -> null
+      - skip_final_snapshot                   = true -> null
+      - status                                = "available" -> null
+      - storage_encrypted                     = false -> null
+      - storage_throughput                    = 125 -> null
+      - storage_type                          = "gp3" -> null
+      - tags                                  = {} -> null
+      - tags_all                              = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - upgrade_rollout_order                 = "second" -> null
+      - username                              = "vsa" -> null
+      - vpc_security_group_ids                = [
+          - "sg-086cdbcae14f08db6",
+        ] -> null
+        # (16 unchanged attributes hidden)
+    }
+
+  # aws_db_subnet_group.db will be destroyed
+  - resource "aws_db_subnet_group" "db" {
+      - arn                     = "arn:aws:rds:ap-southeast-2:<ACCOUNT_ID>:subgrp:voice-sales-agent" -> null
+      - description             = "Managed by Terraform" -> null
+      - id                      = "voice-sales-agent" -> null
+      - name                    = "voice-sales-agent" -> null
+      - region                  = "ap-southeast-2" -> null
+      - subnet_ids              = [
+          - "subnet-074dc9dbcee769f8a",
+          - "subnet-07ad6cd0a74d813d7",
+        ] -> null
+      - supported_network_types = [
+          - "IPV4",
+        ] -> null
+      - tags                    = {} -> null
+      - tags_all                = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - vpc_id                  = "vpc-0c492d3dc4556f3f1" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_ecr_repository.repo["bff"] will be destroyed
+  - resource "aws_ecr_repository" "repo" {
+      - arn                  = "arn:aws:ecr:ap-southeast-2:<ACCOUNT_ID>:repository/voice-sales-agent/bff" -> null
+      - force_delete         = true -> null
+      - id                   = "voice-sales-agent/bff" -> null
+      - image_tag_mutability = "MUTABLE" -> null
+      - name                 = "voice-sales-agent/bff" -> null
+      - region               = "ap-southeast-2" -> null
+      - registry_id          = "<ACCOUNT_ID>" -> null
+      - repository_url       = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/voice-sales-agent/bff" -> null
+      - tags                 = {} -> null
+      - tags_all             = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = false -> null
+        }
+    }
+
+  # aws_ecr_repository.repo["conversation"] will be destroyed
+  - resource "aws_ecr_repository" "repo" {
+      - arn                  = "arn:aws:ecr:ap-southeast-2:<ACCOUNT_ID>:repository/voice-sales-agent/conversation" -> null
+      - force_delete         = true -> null
+      - id                   = "voice-sales-agent/conversation" -> null
+      - image_tag_mutability = "MUTABLE" -> null
+      - name                 = "voice-sales-agent/conversation" -> null
+      - region               = "ap-southeast-2" -> null
+      - registry_id          = "<ACCOUNT_ID>" -> null
+      - repository_url       = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/voice-sales-agent/conversation" -> null
+      - tags                 = {} -> null
+      - tags_all             = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = false -> null
+        }
+    }
+
+  # aws_ecr_repository.repo["dashboard"] will be destroyed
+  - resource "aws_ecr_repository" "repo" {
+      - arn                  = "arn:aws:ecr:ap-southeast-2:<ACCOUNT_ID>:repository/voice-sales-agent/dashboard" -> null
+      - force_delete         = true -> null
+      - id                   = "voice-sales-agent/dashboard" -> null
+      - image_tag_mutability = "MUTABLE" -> null
+      - name                 = "voice-sales-agent/dashboard" -> null
+      - region               = "ap-southeast-2" -> null
+      - registry_id          = "<ACCOUNT_ID>" -> null
+      - repository_url       = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/voice-sales-agent/dashboard" -> null
+      - tags                 = {} -> null
+      - tags_all             = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = false -> null
+        }
+    }
+
+  # aws_ecr_repository.repo["demo-shop"] will be destroyed
+  - resource "aws_ecr_repository" "repo" {
+      - arn                  = "arn:aws:ecr:ap-southeast-2:<ACCOUNT_ID>:repository/voice-sales-agent/demo-shop" -> null
+      - force_delete         = true -> null
+      - id                   = "voice-sales-agent/demo-shop" -> null
+      - image_tag_mutability = "MUTABLE" -> null
+      - name                 = "voice-sales-agent/demo-shop" -> null
+      - region               = "ap-southeast-2" -> null
+      - registry_id          = "<ACCOUNT_ID>" -> null
+      - repository_url       = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/voice-sales-agent/demo-shop" -> null
+      - tags                 = {} -> null
+      - tags_all             = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = false -> null
+        }
+    }
+
+  # aws_ecr_repository.repo["mock-shopify"] will be destroyed
+  - resource "aws_ecr_repository" "repo" {
+      - arn                  = "arn:aws:ecr:ap-southeast-2:<ACCOUNT_ID>:repository/voice-sales-agent/mock-shopify" -> null
+      - force_delete         = true -> null
+      - id                   = "voice-sales-agent/mock-shopify" -> null
+      - image_tag_mutability = "MUTABLE" -> null
+      - name                 = "voice-sales-agent/mock-shopify" -> null
+      - region               = "ap-southeast-2" -> null
+      - registry_id          = "<ACCOUNT_ID>" -> null
+      - repository_url       = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/voice-sales-agent/mock-shopify" -> null
+      - tags                 = {} -> null
+      - tags_all             = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = false -> null
+        }
+    }
+
+  # aws_ecr_repository.repo["otel-collector"] will be destroyed
+  - resource "aws_ecr_repository" "repo" {
+      - arn                  = "arn:aws:ecr:ap-southeast-2:<ACCOUNT_ID>:repository/voice-sales-agent/otel-collector" -> null
+      - force_delete         = true -> null
+      - id                   = "voice-sales-agent/otel-collector" -> null
+      - image_tag_mutability = "MUTABLE" -> null
+      - name                 = "voice-sales-agent/otel-collector" -> null
+      - region               = "ap-southeast-2" -> null
+      - registry_id          = "<ACCOUNT_ID>" -> null
+      - repository_url       = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/voice-sales-agent/otel-collector" -> null
+      - tags                 = {} -> null
+      - tags_all             = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = false -> null
+        }
+    }
+
+  # aws_ecr_repository.repo["recommender"] will be destroyed
+  - resource "aws_ecr_repository" "repo" {
+      - arn                  = "arn:aws:ecr:ap-southeast-2:<ACCOUNT_ID>:repository/voice-sales-agent/recommender" -> null
+      - force_delete         = true -> null
+      - id                   = "voice-sales-agent/recommender" -> null
+      - image_tag_mutability = "MUTABLE" -> null
+      - name                 = "voice-sales-agent/recommender" -> null
+      - region               = "ap-southeast-2" -> null
+      - registry_id          = "<ACCOUNT_ID>" -> null
+      - repository_url       = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/voice-sales-agent/recommender" -> null
+      - tags                 = {} -> null
+      - tags_all             = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = false -> null
+        }
+    }
+
+  # aws_ecr_repository.repo["scraper"] will be destroyed
+  - resource "aws_ecr_repository" "repo" {
+      - arn                  = "arn:aws:ecr:ap-southeast-2:<ACCOUNT_ID>:repository/voice-sales-agent/scraper" -> null
+      - force_delete         = true -> null
+      - id                   = "voice-sales-agent/scraper" -> null
+      - image_tag_mutability = "MUTABLE" -> null
+      - name                 = "voice-sales-agent/scraper" -> null
+      - region               = "ap-southeast-2" -> null
+      - registry_id          = "<ACCOUNT_ID>" -> null
+      - repository_url       = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/voice-sales-agent/scraper" -> null
+      - tags                 = {} -> null
+      - tags_all             = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = false -> null
+        }
+    }
+
+  # aws_ecs_cluster.main will be destroyed
+  - resource "aws_ecs_cluster" "main" {
+      - arn      = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:cluster/voice-sales-agent" -> null
+      - id       = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:cluster/voice-sales-agent" -> null
+      - name     = "voice-sales-agent" -> null
+      - region   = "ap-southeast-2" -> null
+      - tags     = {} -> null
+      - tags_all = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+
+      - setting {
+          - name  = "containerInsights" -> null
+          - value = "disabled" -> null
+        }
+    }
+
+  # aws_ecs_service.svc["bff"] will be destroyed
+  - resource "aws_ecs_service" "svc" {
+      - arn                                = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/bff" -> null
+      - availability_zone_rebalancing      = "ENABLED" -> null
+      - cluster                            = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:cluster/voice-sales-agent" -> null
+      - deployment_maximum_percent         = 200 -> null
+      - deployment_minimum_healthy_percent = 100 -> null
+      - desired_count                      = 0 -> null
+      - enable_ecs_managed_tags            = false -> null
+      - enable_execute_command             = false -> null
+      - force_delete                       = true -> null
+      - health_check_grace_period_seconds  = 120 -> null
+      - iam_role                           = "/aws-service-role/ecs.amazonaws.com/AWSServiceRoleForECS" -> null
+      - id                                 = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/bff" -> null
+      - launch_type                        = "FARGATE" -> null
+      - name                               = "bff" -> null
+      - platform_version                   = "LATEST" -> null
+      - propagate_tags                     = "NONE" -> null
+      - region                             = "ap-southeast-2" -> null
+      - scheduling_strategy                = "REPLICA" -> null
+      - tags                               = {} -> null
+      - tags_all                           = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - task_definition                    = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-bff:1" -> null
+      - triggers                           = {} -> null
+      - wait_for_steady_state              = false -> null
+
+      - deployment_circuit_breaker {
+          - enable   = false -> null
+          - rollback = false -> null
+        }
+
+      - deployment_configuration {
+          - bake_time_in_minutes = "0" -> null
+          - strategy             = "ROLLING" -> null
+        }
+
+      - deployment_controller {
+          - type = "ECS" -> null
+        }
+
+      - load_balancer {
+          - container_name   = "bff" -> null
+          - container_port   = 3000 -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:targetgroup/voice-sales-agent-bff/bcfb7d3ca7cc99c9" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - network_configuration {
+          - assign_public_ip = true -> null
+          - security_groups  = [
+              - "sg-0d61232807e37926f",
+            ] -> null
+          - subnets          = [
+              - "subnet-074dc9dbcee769f8a",
+              - "subnet-07ad6cd0a74d813d7",
+            ] -> null
+        }
+
+      - service_registries {
+          - container_port = 0 -> null
+          - port           = 0 -> null
+          - registry_arn   = "arn:aws:servicediscovery:ap-southeast-2:<ACCOUNT_ID>:service/srv-6hh6ftutcxzdgkdh" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_ecs_service.svc["conversation"] will be destroyed
+  - resource "aws_ecs_service" "svc" {
+      - arn                                = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/conversation" -> null
+      - availability_zone_rebalancing      = "ENABLED" -> null
+      - cluster                            = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:cluster/voice-sales-agent" -> null
+      - deployment_maximum_percent         = 200 -> null
+      - deployment_minimum_healthy_percent = 100 -> null
+      - desired_count                      = 0 -> null
+      - enable_ecs_managed_tags            = false -> null
+      - enable_execute_command             = false -> null
+      - force_delete                       = true -> null
+      - health_check_grace_period_seconds  = 0 -> null
+      - iam_role                           = "/aws-service-role/ecs.amazonaws.com/AWSServiceRoleForECS" -> null
+      - id                                 = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/conversation" -> null
+      - launch_type                        = "FARGATE" -> null
+      - name                               = "conversation" -> null
+      - platform_version                   = "LATEST" -> null
+      - propagate_tags                     = "NONE" -> null
+      - region                             = "ap-southeast-2" -> null
+      - scheduling_strategy                = "REPLICA" -> null
+      - tags                               = {} -> null
+      - tags_all                           = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - task_definition                    = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-conversation:1" -> null
+      - triggers                           = {} -> null
+      - wait_for_steady_state              = false -> null
+
+      - deployment_circuit_breaker {
+          - enable   = false -> null
+          - rollback = false -> null
+        }
+
+      - deployment_configuration {
+          - bake_time_in_minutes = "0" -> null
+          - strategy             = "ROLLING" -> null
+        }
+
+      - deployment_controller {
+          - type = "ECS" -> null
+        }
+
+      - network_configuration {
+          - assign_public_ip = true -> null
+          - security_groups  = [
+              - "sg-0d61232807e37926f",
+            ] -> null
+          - subnets          = [
+              - "subnet-074dc9dbcee769f8a",
+              - "subnet-07ad6cd0a74d813d7",
+            ] -> null
+        }
+
+      - service_registries {
+          - container_port = 0 -> null
+          - port           = 0 -> null
+          - registry_arn   = "arn:aws:servicediscovery:ap-southeast-2:<ACCOUNT_ID>:service/srv-s2eetlwczwbwwdjl" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_ecs_service.svc["dashboard"] will be destroyed
+  - resource "aws_ecs_service" "svc" {
+      - arn                                = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/dashboard" -> null
+      - availability_zone_rebalancing      = "ENABLED" -> null
+      - cluster                            = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:cluster/voice-sales-agent" -> null
+      - deployment_maximum_percent         = 200 -> null
+      - deployment_minimum_healthy_percent = 100 -> null
+      - desired_count                      = 0 -> null
+      - enable_ecs_managed_tags            = false -> null
+      - enable_execute_command             = false -> null
+      - force_delete                       = true -> null
+      - health_check_grace_period_seconds  = 120 -> null
+      - iam_role                           = "/aws-service-role/ecs.amazonaws.com/AWSServiceRoleForECS" -> null
+      - id                                 = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/dashboard" -> null
+      - launch_type                        = "FARGATE" -> null
+      - name                               = "dashboard" -> null
+      - platform_version                   = "LATEST" -> null
+      - propagate_tags                     = "NONE" -> null
+      - region                             = "ap-southeast-2" -> null
+      - scheduling_strategy                = "REPLICA" -> null
+      - tags                               = {} -> null
+      - tags_all                           = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - task_definition                    = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-dashboard:1" -> null
+      - triggers                           = {} -> null
+      - wait_for_steady_state              = false -> null
+
+      - deployment_circuit_breaker {
+          - enable   = false -> null
+          - rollback = false -> null
+        }
+
+      - deployment_configuration {
+          - bake_time_in_minutes = "0" -> null
+          - strategy             = "ROLLING" -> null
+        }
+
+      - deployment_controller {
+          - type = "ECS" -> null
+        }
+
+      - load_balancer {
+          - container_name   = "dashboard" -> null
+          - container_port   = 3000 -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:targetgroup/voice-sales-agent-dashboard/90631249adff8784" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - network_configuration {
+          - assign_public_ip = true -> null
+          - security_groups  = [
+              - "sg-0d61232807e37926f",
+            ] -> null
+          - subnets          = [
+              - "subnet-074dc9dbcee769f8a",
+              - "subnet-07ad6cd0a74d813d7",
+            ] -> null
+        }
+
+      - service_registries {
+          - container_port = 0 -> null
+          - port           = 0 -> null
+          - registry_arn   = "arn:aws:servicediscovery:ap-southeast-2:<ACCOUNT_ID>:service/srv-a7uzvk6pgmrjte2f" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_ecs_service.svc["demo-shop"] will be destroyed
+  - resource "aws_ecs_service" "svc" {
+      - arn                                = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/demo-shop" -> null
+      - availability_zone_rebalancing      = "ENABLED" -> null
+      - cluster                            = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:cluster/voice-sales-agent" -> null
+      - deployment_maximum_percent         = 200 -> null
+      - deployment_minimum_healthy_percent = 100 -> null
+      - desired_count                      = 0 -> null
+      - enable_ecs_managed_tags            = false -> null
+      - enable_execute_command             = false -> null
+      - force_delete                       = true -> null
+      - health_check_grace_period_seconds  = 120 -> null
+      - iam_role                           = "/aws-service-role/ecs.amazonaws.com/AWSServiceRoleForECS" -> null
+      - id                                 = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/demo-shop" -> null
+      - launch_type                        = "FARGATE" -> null
+      - name                               = "demo-shop" -> null
+      - platform_version                   = "LATEST" -> null
+      - propagate_tags                     = "NONE" -> null
+      - region                             = "ap-southeast-2" -> null
+      - scheduling_strategy                = "REPLICA" -> null
+      - tags                               = {} -> null
+      - tags_all                           = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - task_definition                    = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-demo-shop:1" -> null
+      - triggers                           = {} -> null
+      - wait_for_steady_state              = false -> null
+
+      - deployment_circuit_breaker {
+          - enable   = false -> null
+          - rollback = false -> null
+        }
+
+      - deployment_configuration {
+          - bake_time_in_minutes = "0" -> null
+          - strategy             = "ROLLING" -> null
+        }
+
+      - deployment_controller {
+          - type = "ECS" -> null
+        }
+
+      - load_balancer {
+          - container_name   = "demo-shop" -> null
+          - container_port   = 80 -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:targetgroup/voice-sales-agent-demo-shop/7b316915bd9e0b10" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - network_configuration {
+          - assign_public_ip = true -> null
+          - security_groups  = [
+              - "sg-0d61232807e37926f",
+            ] -> null
+          - subnets          = [
+              - "subnet-074dc9dbcee769f8a",
+              - "subnet-07ad6cd0a74d813d7",
+            ] -> null
+        }
+
+      - service_registries {
+          - container_port = 0 -> null
+          - port           = 0 -> null
+          - registry_arn   = "arn:aws:servicediscovery:ap-southeast-2:<ACCOUNT_ID>:service/srv-xkmeap6sqvcravpp" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_ecs_service.svc["mock-shopify"] will be destroyed
+  - resource "aws_ecs_service" "svc" {
+      - arn                                = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/mock-shopify" -> null
+      - availability_zone_rebalancing      = "ENABLED" -> null
+      - cluster                            = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:cluster/voice-sales-agent" -> null
+      - deployment_maximum_percent         = 200 -> null
+      - deployment_minimum_healthy_percent = 100 -> null
+      - desired_count                      = 0 -> null
+      - enable_ecs_managed_tags            = false -> null
+      - enable_execute_command             = false -> null
+      - force_delete                       = true -> null
+      - health_check_grace_period_seconds  = 0 -> null
+      - iam_role                           = "/aws-service-role/ecs.amazonaws.com/AWSServiceRoleForECS" -> null
+      - id                                 = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/mock-shopify" -> null
+      - launch_type                        = "FARGATE" -> null
+      - name                               = "mock-shopify" -> null
+      - platform_version                   = "LATEST" -> null
+      - propagate_tags                     = "NONE" -> null
+      - region                             = "ap-southeast-2" -> null
+      - scheduling_strategy                = "REPLICA" -> null
+      - tags                               = {} -> null
+      - tags_all                           = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - task_definition                    = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-mock-shopify:1" -> null
+      - triggers                           = {} -> null
+      - wait_for_steady_state              = false -> null
+
+      - deployment_circuit_breaker {
+          - enable   = false -> null
+          - rollback = false -> null
+        }
+
+      - deployment_configuration {
+          - bake_time_in_minutes = "0" -> null
+          - strategy             = "ROLLING" -> null
+        }
+
+      - deployment_controller {
+          - type = "ECS" -> null
+        }
+
+      - network_configuration {
+          - assign_public_ip = true -> null
+          - security_groups  = [
+              - "sg-0d61232807e37926f",
+            ] -> null
+          - subnets          = [
+              - "subnet-074dc9dbcee769f8a",
+              - "subnet-07ad6cd0a74d813d7",
+            ] -> null
+        }
+
+      - service_registries {
+          - container_port = 0 -> null
+          - port           = 0 -> null
+          - registry_arn   = "arn:aws:servicediscovery:ap-southeast-2:<ACCOUNT_ID>:service/srv-f2flwtjvwhw2ppha" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_ecs_service.svc["otel-collector"] will be destroyed
+  - resource "aws_ecs_service" "svc" {
+      - arn                                = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/otel-collector" -> null
+      - availability_zone_rebalancing      = "ENABLED" -> null
+      - cluster                            = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:cluster/voice-sales-agent" -> null
+      - deployment_maximum_percent         = 200 -> null
+      - deployment_minimum_healthy_percent = 100 -> null
+      - desired_count                      = 0 -> null
+      - enable_ecs_managed_tags            = false -> null
+      - enable_execute_command             = false -> null
+      - force_delete                       = true -> null
+      - health_check_grace_period_seconds  = 0 -> null
+      - iam_role                           = "/aws-service-role/ecs.amazonaws.com/AWSServiceRoleForECS" -> null
+      - id                                 = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/otel-collector" -> null
+      - launch_type                        = "FARGATE" -> null
+      - name                               = "otel-collector" -> null
+      - platform_version                   = "LATEST" -> null
+      - propagate_tags                     = "NONE" -> null
+      - region                             = "ap-southeast-2" -> null
+      - scheduling_strategy                = "REPLICA" -> null
+      - tags                               = {} -> null
+      - tags_all                           = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - task_definition                    = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-otel-collector:1" -> null
+      - triggers                           = {} -> null
+      - wait_for_steady_state              = false -> null
+
+      - deployment_circuit_breaker {
+          - enable   = false -> null
+          - rollback = false -> null
+        }
+
+      - deployment_configuration {
+          - bake_time_in_minutes = "0" -> null
+          - strategy             = "ROLLING" -> null
+        }
+
+      - deployment_controller {
+          - type = "ECS" -> null
+        }
+
+      - network_configuration {
+          - assign_public_ip = true -> null
+          - security_groups  = [
+              - "sg-0d61232807e37926f",
+            ] -> null
+          - subnets          = [
+              - "subnet-074dc9dbcee769f8a",
+              - "subnet-07ad6cd0a74d813d7",
+            ] -> null
+        }
+
+      - service_registries {
+          - container_port = 0 -> null
+          - port           = 0 -> null
+          - registry_arn   = "arn:aws:servicediscovery:ap-southeast-2:<ACCOUNT_ID>:service/srv-nmi5ysr46n6s43bv" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_ecs_service.svc["recommender"] will be destroyed
+  - resource "aws_ecs_service" "svc" {
+      - arn                                = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/recommender" -> null
+      - availability_zone_rebalancing      = "ENABLED" -> null
+      - cluster                            = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:cluster/voice-sales-agent" -> null
+      - deployment_maximum_percent         = 200 -> null
+      - deployment_minimum_healthy_percent = 100 -> null
+      - desired_count                      = 0 -> null
+      - enable_ecs_managed_tags            = false -> null
+      - enable_execute_command             = false -> null
+      - force_delete                       = true -> null
+      - health_check_grace_period_seconds  = 0 -> null
+      - iam_role                           = "/aws-service-role/ecs.amazonaws.com/AWSServiceRoleForECS" -> null
+      - id                                 = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/recommender" -> null
+      - launch_type                        = "FARGATE" -> null
+      - name                               = "recommender" -> null
+      - platform_version                   = "LATEST" -> null
+      - propagate_tags                     = "NONE" -> null
+      - region                             = "ap-southeast-2" -> null
+      - scheduling_strategy                = "REPLICA" -> null
+      - tags                               = {} -> null
+      - tags_all                           = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - task_definition                    = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-recommender:1" -> null
+      - triggers                           = {} -> null
+      - wait_for_steady_state              = false -> null
+
+      - deployment_circuit_breaker {
+          - enable   = false -> null
+          - rollback = false -> null
+        }
+
+      - deployment_configuration {
+          - bake_time_in_minutes = "0" -> null
+          - strategy             = "ROLLING" -> null
+        }
+
+      - deployment_controller {
+          - type = "ECS" -> null
+        }
+
+      - network_configuration {
+          - assign_public_ip = true -> null
+          - security_groups  = [
+              - "sg-0d61232807e37926f",
+            ] -> null
+          - subnets          = [
+              - "subnet-074dc9dbcee769f8a",
+              - "subnet-07ad6cd0a74d813d7",
+            ] -> null
+        }
+
+      - service_registries {
+          - container_port = 0 -> null
+          - port           = 0 -> null
+          - registry_arn   = "arn:aws:servicediscovery:ap-southeast-2:<ACCOUNT_ID>:service/srv-teyfqvrjv4yltyrz" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_ecs_service.svc["scraper"] will be destroyed
+  - resource "aws_ecs_service" "svc" {
+      - arn                                = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/scraper" -> null
+      - availability_zone_rebalancing      = "ENABLED" -> null
+      - cluster                            = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:cluster/voice-sales-agent" -> null
+      - deployment_maximum_percent         = 200 -> null
+      - deployment_minimum_healthy_percent = 100 -> null
+      - desired_count                      = 0 -> null
+      - enable_ecs_managed_tags            = false -> null
+      - enable_execute_command             = false -> null
+      - force_delete                       = true -> null
+      - health_check_grace_period_seconds  = 0 -> null
+      - iam_role                           = "/aws-service-role/ecs.amazonaws.com/AWSServiceRoleForECS" -> null
+      - id                                 = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/scraper" -> null
+      - launch_type                        = "FARGATE" -> null
+      - name                               = "scraper" -> null
+      - platform_version                   = "LATEST" -> null
+      - propagate_tags                     = "NONE" -> null
+      - region                             = "ap-southeast-2" -> null
+      - scheduling_strategy                = "REPLICA" -> null
+      - tags                               = {} -> null
+      - tags_all                           = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - task_definition                    = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-scraper:1" -> null
+      - triggers                           = {} -> null
+      - wait_for_steady_state              = false -> null
+
+      - deployment_circuit_breaker {
+          - enable   = false -> null
+          - rollback = false -> null
+        }
+
+      - deployment_configuration {
+          - bake_time_in_minutes = "0" -> null
+          - strategy             = "ROLLING" -> null
+        }
+
+      - deployment_controller {
+          - type = "ECS" -> null
+        }
+
+      - network_configuration {
+          - assign_public_ip = true -> null
+          - security_groups  = [
+              - "sg-0d61232807e37926f",
+            ] -> null
+          - subnets          = [
+              - "subnet-074dc9dbcee769f8a",
+              - "subnet-07ad6cd0a74d813d7",
+            ] -> null
+        }
+
+      - service_registries {
+          - container_port = 0 -> null
+          - port           = 0 -> null
+          - registry_arn   = "arn:aws:servicediscovery:ap-southeast-2:<ACCOUNT_ID>:service/srv-nz7b76nmil7xp2az" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_ecs_task_definition.svc["bff"] will be destroyed
+  - resource "aws_ecs_task_definition" "svc" {
+      - arn                      = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-bff:1" -> null
+      - arn_without_revision     = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-bff" -> null
+      - container_definitions    = (sensitive value) -> null
+      - cpu                      = "512" -> null
+      - enable_fault_injection   = false -> null
+      - execution_role_arn       = "arn:aws:iam::<ACCOUNT_ID>:role/voice-sales-agent-exec-a002626626d39f94362024b6fd" -> null
+      - family                   = "voice-sales-agent-bff" -> null
+      - id                       = "voice-sales-agent-bff" -> null
+      - memory                   = "1024" -> null
+      - network_mode             = "awsvpc" -> null
+      - region                   = "ap-southeast-2" -> null
+      - requires_compatibilities = [
+          - "FARGATE",
+        ] -> null
+      - revision                 = 1 -> null
+      - skip_destroy             = false -> null
+      - tags                     = {} -> null
+      - tags_all                 = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - task_role_arn            = "arn:aws:iam::<ACCOUNT_ID>:role/voice-sales-agent-app-560ae1a4e330ee5efa40c14f83" -> null
+      - track_latest             = false -> null
+        # (2 unchanged attributes hidden)
+
+      - runtime_platform {
+          - cpu_architecture        = "X86_64" -> null
+          - operating_system_family = "LINUX" -> null
+        }
+    }
+
+  # aws_ecs_task_definition.svc["conversation"] will be destroyed
+  - resource "aws_ecs_task_definition" "svc" {
+      - arn                      = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-conversation:1" -> null
+      - arn_without_revision     = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-conversation" -> null
+      - container_definitions    = (sensitive value) -> null
+      - cpu                      = "256" -> null
+      - enable_fault_injection   = false -> null
+      - execution_role_arn       = "arn:aws:iam::<ACCOUNT_ID>:role/voice-sales-agent-exec-a002626626d39f94362024b6fd" -> null
+      - family                   = "voice-sales-agent-conversation" -> null
+      - id                       = "voice-sales-agent-conversation" -> null
+      - memory                   = "512" -> null
+      - network_mode             = "awsvpc" -> null
+      - region                   = "ap-southeast-2" -> null
+      - requires_compatibilities = [
+          - "FARGATE",
+        ] -> null
+      - revision                 = 1 -> null
+      - skip_destroy             = false -> null
+      - tags                     = {} -> null
+      - tags_all                 = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - task_role_arn            = "arn:aws:iam::<ACCOUNT_ID>:role/voice-sales-agent-app-560ae1a4e330ee5efa40c14f83" -> null
+      - track_latest             = false -> null
+        # (2 unchanged attributes hidden)
+
+      - runtime_platform {
+          - cpu_architecture        = "X86_64" -> null
+          - operating_system_family = "LINUX" -> null
+        }
+    }
+
+  # aws_ecs_task_definition.svc["dashboard"] will be destroyed
+  - resource "aws_ecs_task_definition" "svc" {
+      - arn                      = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-dashboard:1" -> null
+      - arn_without_revision     = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-dashboard" -> null
+      - container_definitions    = jsonencode(
+            [
+              - {
+                  - environment      = [
+                      - {
+                          - name  = "BFF_URL"
+                          - value = "http://bff.vsa.local:3000"
+                        },
+                      - {
+                          - name  = "PORT"
+                          - value = "3000"
+                        },
+                    ]
+                  - essential        = true
+                  - image            = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/voice-sales-agent/dashboard:cloud"
+                  - logConfiguration = {
+                      - logDriver = "awslogs"
+                      - options   = {
+                          - awslogs-group         = "/voice-sales-agent/dashboard"
+                          - awslogs-region        = "ap-southeast-2"
+                          - awslogs-stream-prefix = "dashboard"
+                        }
+                    }
+                  - mountPoints      = []
+                  - name             = "dashboard"
+                  - portMappings     = [
+                      - {
+                          - containerPort = 3000
+                          - hostPort      = 3000
+                          - protocol      = "tcp"
+                        },
+                    ]
+                  - systemControls   = []
+                  - volumesFrom      = []
+                },
+            ]
+        ) -> null
+      - cpu                      = "256" -> null
+      - enable_fault_injection   = false -> null
+      - execution_role_arn       = "arn:aws:iam::<ACCOUNT_ID>:role/voice-sales-agent-exec-a002626626d39f94362024b6fd" -> null
+      - family                   = "voice-sales-agent-dashboard" -> null
+      - id                       = "voice-sales-agent-dashboard" -> null
+      - memory                   = "512" -> null
+      - network_mode             = "awsvpc" -> null
+      - region                   = "ap-southeast-2" -> null
+      - requires_compatibilities = [
+          - "FARGATE",
+        ] -> null
+      - revision                 = 1 -> null
+      - skip_destroy             = false -> null
+      - tags                     = {} -> null
+      - tags_all                 = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - task_role_arn            = "arn:aws:iam::<ACCOUNT_ID>:role/voice-sales-agent-app-560ae1a4e330ee5efa40c14f83" -> null
+      - track_latest             = false -> null
+        # (2 unchanged attributes hidden)
+
+      - runtime_platform {
+          - cpu_architecture        = "X86_64" -> null
+          - operating_system_family = "LINUX" -> null
+        }
+    }
+
+  # aws_ecs_task_definition.svc["demo-shop"] will be destroyed
+  - resource "aws_ecs_task_definition" "svc" {
+      - arn                      = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-demo-shop:1" -> null
+      - arn_without_revision     = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-demo-shop" -> null
+      - container_definitions    = jsonencode(
+            [
+              - {
+                  - environment      = [
+                      - {
+                          - name  = "API_BASE"
+                          - value = "http://voice-sales-agent-309012526.ap-southeast-2.elb.amazonaws.com"
+                        },
+                      - {
+                          - name  = "PUBLIC_BASE"
+                          - value = "http://voice-sales-agent-309012526.ap-southeast-2.elb.amazonaws.com/shop"
+                        },
+                      - {
+                          - name  = "WIDGET_SRC"
+                          - value = "http://voice-sales-agent-309012526.ap-southeast-2.elb.amazonaws.com/shop/widget.js"
+                        },
+                    ]
+                  - essential        = true
+                  - image            = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/voice-sales-agent/demo-shop:cloud"
+                  - logConfiguration = {
+                      - logDriver = "awslogs"
+                      - options   = {
+                          - awslogs-group         = "/voice-sales-agent/demo-shop"
+                          - awslogs-region        = "ap-southeast-2"
+                          - awslogs-stream-prefix = "demo-shop"
+                        }
+                    }
+                  - mountPoints      = []
+                  - name             = "demo-shop"
+                  - portMappings     = [
+                      - {
+                          - containerPort = 80
+                          - hostPort      = 80
+                          - protocol      = "tcp"
+                        },
+                    ]
+                  - systemControls   = []
+                  - volumesFrom      = []
+                },
+            ]
+        ) -> null
+      - cpu                      = "256" -> null
+      - enable_fault_injection   = false -> null
+      - execution_role_arn       = "arn:aws:iam::<ACCOUNT_ID>:role/voice-sales-agent-exec-a002626626d39f94362024b6fd" -> null
+      - family                   = "voice-sales-agent-demo-shop" -> null
+      - id                       = "voice-sales-agent-demo-shop" -> null
+      - memory                   = "512" -> null
+      - network_mode             = "awsvpc" -> null
+      - region                   = "ap-southeast-2" -> null
+      - requires_compatibilities = [
+          - "FARGATE",
+        ] -> null
+      - revision                 = 1 -> null
+      - skip_destroy             = false -> null
+      - tags                     = {} -> null
+      - tags_all                 = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - task_role_arn            = "arn:aws:iam::<ACCOUNT_ID>:role/voice-sales-agent-app-560ae1a4e330ee5efa40c14f83" -> null
+      - track_latest             = false -> null
+        # (2 unchanged attributes hidden)
+
+      - runtime_platform {
+          - cpu_architecture        = "X86_64" -> null
+          - operating_system_family = "LINUX" -> null
+        }
+    }
+
+  # aws_ecs_task_definition.svc["mock-shopify"] will be destroyed
+  - resource "aws_ecs_task_definition" "svc" {
+      - arn                      = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-mock-shopify:1" -> null
+      - arn_without_revision     = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-mock-shopify" -> null
+      - container_definitions    = (sensitive value) -> null
+      - cpu                      = "256" -> null
+      - enable_fault_injection   = false -> null
+      - execution_role_arn       = "arn:aws:iam::<ACCOUNT_ID>:role/voice-sales-agent-exec-a002626626d39f94362024b6fd" -> null
+      - family                   = "voice-sales-agent-mock-shopify" -> null
+      - id                       = "voice-sales-agent-mock-shopify" -> null
+      - memory                   = "512" -> null
+      - network_mode             = "awsvpc" -> null
+      - region                   = "ap-southeast-2" -> null
+      - requires_compatibilities = [
+          - "FARGATE",
+        ] -> null
+      - revision                 = 1 -> null
+      - skip_destroy             = false -> null
+      - tags                     = {} -> null
+      - tags_all                 = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - task_role_arn            = "arn:aws:iam::<ACCOUNT_ID>:role/voice-sales-agent-app-560ae1a4e330ee5efa40c14f83" -> null
+      - track_latest             = false -> null
+        # (2 unchanged attributes hidden)
+
+      - runtime_platform {
+          - cpu_architecture        = "X86_64" -> null
+          - operating_system_family = "LINUX" -> null
+        }
+    }
+
+  # aws_ecs_task_definition.svc["otel-collector"] will be destroyed
+  - resource "aws_ecs_task_definition" "svc" {
+      - arn                      = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-otel-collector:1" -> null
+      - arn_without_revision     = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-otel-collector" -> null
+      - container_definitions    = jsonencode(
+            [
+              - {
+                  - environment      = [
+                      - {
+                          - name  = "AWS_REGION"
+                          - value = "ap-southeast-2"
+                        },
+                    ]
+                  - essential        = true
+                  - image            = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/voice-sales-agent/otel-collector:cloud"
+                  - logConfiguration = {
+                      - logDriver = "awslogs"
+                      - options   = {
+                          - awslogs-group         = "/voice-sales-agent/otel-collector"
+                          - awslogs-region        = "ap-southeast-2"
+                          - awslogs-stream-prefix = "otel-collector"
+                        }
+                    }
+                  - mountPoints      = []
+                  - name             = "otel-collector"
+                  - portMappings     = [
+                      - {
+                          - containerPort = 4318
+                          - hostPort      = 4318
+                          - protocol      = "tcp"
+                        },
+                    ]
+                  - systemControls   = []
+                  - volumesFrom      = []
+                },
+            ]
+        ) -> null
+      - cpu                      = "256" -> null
+      - enable_fault_injection   = false -> null
+      - execution_role_arn       = "arn:aws:iam::<ACCOUNT_ID>:role/voice-sales-agent-exec-a002626626d39f94362024b6fd" -> null
+      - family                   = "voice-sales-agent-otel-collector" -> null
+      - id                       = "voice-sales-agent-otel-collector" -> null
+      - memory                   = "512" -> null
+      - network_mode             = "awsvpc" -> null
+      - region                   = "ap-southeast-2" -> null
+      - requires_compatibilities = [
+          - "FARGATE",
+        ] -> null
+      - revision                 = 1 -> null
+      - skip_destroy             = false -> null
+      - tags                     = {} -> null
+      - tags_all                 = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - task_role_arn            = "arn:aws:iam::<ACCOUNT_ID>:role/voice-sales-agent-adot-2765b6289797ef98be4392ccb0" -> null
+      - track_latest             = false -> null
+        # (2 unchanged attributes hidden)
+
+      - runtime_platform {
+          - cpu_architecture        = "X86_64" -> null
+          - operating_system_family = "LINUX" -> null
+        }
+    }
+
+  # aws_ecs_task_definition.svc["recommender"] will be destroyed
+  - resource "aws_ecs_task_definition" "svc" {
+      - arn                      = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-recommender:1" -> null
+      - arn_without_revision     = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-recommender" -> null
+      - container_definitions    = (sensitive value) -> null
+      - cpu                      = "256" -> null
+      - enable_fault_injection   = false -> null
+      - execution_role_arn       = "arn:aws:iam::<ACCOUNT_ID>:role/voice-sales-agent-exec-a002626626d39f94362024b6fd" -> null
+      - family                   = "voice-sales-agent-recommender" -> null
+      - id                       = "voice-sales-agent-recommender" -> null
+      - memory                   = "512" -> null
+      - network_mode             = "awsvpc" -> null
+      - region                   = "ap-southeast-2" -> null
+      - requires_compatibilities = [
+          - "FARGATE",
+        ] -> null
+      - revision                 = 1 -> null
+      - skip_destroy             = false -> null
+      - tags                     = {} -> null
+      - tags_all                 = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - task_role_arn            = "arn:aws:iam::<ACCOUNT_ID>:role/voice-sales-agent-app-560ae1a4e330ee5efa40c14f83" -> null
+      - track_latest             = false -> null
+        # (2 unchanged attributes hidden)
+
+      - runtime_platform {
+          - cpu_architecture        = "X86_64" -> null
+          - operating_system_family = "LINUX" -> null
+        }
+    }
+
+  # aws_ecs_task_definition.svc["scraper"] will be destroyed
+  - resource "aws_ecs_task_definition" "svc" {
+      - arn                      = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-scraper:1" -> null
+      - arn_without_revision     = "arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-scraper" -> null
+      - container_definitions    = (sensitive value) -> null
+      - cpu                      = "256" -> null
+      - enable_fault_injection   = false -> null
+      - execution_role_arn       = "arn:aws:iam::<ACCOUNT_ID>:role/voice-sales-agent-exec-a002626626d39f94362024b6fd" -> null
+      - family                   = "voice-sales-agent-scraper" -> null
+      - id                       = "voice-sales-agent-scraper" -> null
+      - memory                   = "512" -> null
+      - network_mode             = "awsvpc" -> null
+      - region                   = "ap-southeast-2" -> null
+      - requires_compatibilities = [
+          - "FARGATE",
+        ] -> null
+      - revision                 = 1 -> null
+      - skip_destroy             = false -> null
+      - tags                     = {} -> null
+      - tags_all                 = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - task_role_arn            = "arn:aws:iam::<ACCOUNT_ID>:role/voice-sales-agent-app-560ae1a4e330ee5efa40c14f83" -> null
+      - track_latest             = false -> null
+        # (2 unchanged attributes hidden)
+
+      - runtime_platform {
+          - cpu_architecture        = "X86_64" -> null
+          - operating_system_family = "LINUX" -> null
+        }
+    }
+
+  # aws_elasticache_cluster.redis will be destroyed
+  - resource "aws_elasticache_cluster" "redis" {
+      - apply_immediately          = true -> null
+      - arn                        = "arn:aws:elasticache:ap-southeast-2:<ACCOUNT_ID>:cluster:voice-sales-agent" -> null
+      - auto_minor_version_upgrade = "true" -> null
+      - availability_zone          = "ap-southeast-2b" -> null
+      - az_mode                    = "single-az" -> null
+      - cache_nodes                = [
+          - {
+              - address           = "voice-sales-agent.2auimy.0001.apse2.cache.amazonaws.com"
+              - availability_zone = "ap-southeast-2b"
+              - id                = "0001"
+              - port              = 6379
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - cluster_id                 = "voice-sales-agent" -> null
+      - engine                     = "redis" -> null
+      - engine_version             = "7.1" -> null
+      - engine_version_actual      = "7.1.0" -> null
+      - id                         = "voice-sales-agent" -> null
+      - ip_discovery               = "ipv4" -> null
+      - maintenance_window         = "thu:15:30-thu:16:30" -> null
+      - network_type               = "ipv4" -> null
+      - node_type                  = "cache.t4g.micro" -> null
+      - num_cache_nodes            = 1 -> null
+      - parameter_group_name       = "default.redis7" -> null
+      - port                       = 6379 -> null
+      - region                     = "ap-southeast-2" -> null
+      - security_group_ids         = [
+          - "sg-07b5a43eed17f5047",
+        ] -> null
+      - snapshot_retention_limit   = 0 -> null
+      - snapshot_window            = "13:00-14:00" -> null
+      - subnet_group_name          = "voice-sales-agent" -> null
+      - tags                       = {} -> null
+      - tags_all                   = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - transit_encryption_enabled = false -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_elasticache_subnet_group.cache will be destroyed
+  - resource "aws_elasticache_subnet_group" "cache" {
+      - arn         = "arn:aws:elasticache:ap-southeast-2:<ACCOUNT_ID>:subnetgroup:voice-sales-agent" -> null
+      - description = "Managed by Terraform" -> null
+      - id          = "voice-sales-agent" -> null
+      - name        = "voice-sales-agent" -> null
+      - region      = "ap-southeast-2" -> null
+      - subnet_ids  = [
+          - "subnet-074dc9dbcee769f8a",
+          - "subnet-07ad6cd0a74d813d7",
+        ] -> null
+      - tags        = {} -> null
+      - tags_all    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - vpc_id      = "vpc-0c492d3dc4556f3f1" -> null
+    }
+
+  # aws_iam_role.app will be destroyed
+  - resource "aws_iam_role" "app" {
+      - arn                   = "arn:aws:iam::<ACCOUNT_ID>:role/voice-sales-agent-app-560ae1a4e330ee5efa40c14f83" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ecs-tasks.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-11-26T20:16:02Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "voice-sales-agent-app-560ae1a4e330ee5efa40c14f83" -> null
+      - managed_policy_arns   = [] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "voice-sales-agent-app-560ae1a4e330ee5efa40c14f83" -> null
+      - name_prefix           = "voice-sales-agent-app-" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - unique_id             = "AROAZTKISVEYHBEPU7TDE" -> null
+        # (2 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "terraform-654b02b11bae42486240d7503b" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = [
+                              - "bedrock:InvokeModel",
+                              - "bedrock:InvokeModelWithResponseStream",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "*"
+                        },
+                      - {
+                          - Action   = [
+                              - "polly:SynthesizeSpeech",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "*"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role.collector will be destroyed
+  - resource "aws_iam_role" "collector" {
+      - arn                   = "arn:aws:iam::<ACCOUNT_ID>:role/voice-sales-agent-adot-2765b6289797ef98be4392ccb0" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ecs-tasks.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-11-26T20:16:02Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "voice-sales-agent-adot-2765b6289797ef98be4392ccb0" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/AWSXRayDaemonWriteAccess",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "voice-sales-agent-adot-2765b6289797ef98be4392ccb0" -> null
+      - name_prefix           = "voice-sales-agent-adot-" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - unique_id             = "AROAZTKISVEYEVPJUDJ2O" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_iam_role.execution will be destroyed
+  - resource "aws_iam_role" "execution" {
+      - arn                   = "arn:aws:iam::<ACCOUNT_ID>:role/voice-sales-agent-exec-a002626626d39f94362024b6fd" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ecs-tasks.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-11-26T20:16:02Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "voice-sales-agent-exec-a002626626d39f94362024b6fd" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "voice-sales-agent-exec-a002626626d39f94362024b6fd" -> null
+      - name_prefix           = "voice-sales-agent-exec-" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - unique_id             = "AROAZTKISVEYL2BW5N65Y" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_iam_role_policy.app will be destroyed
+  - resource "aws_iam_role_policy" "app" {
+      - id          = "voice-sales-agent-app-560ae1a4e330ee5efa40c14f83:terraform-654b02b11bae42486240d7503b" -> null
+      - name        = "terraform-654b02b11bae42486240d7503b" -> null
+      - name_prefix = "terraform-" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "bedrock:InvokeModel",
+                          - "bedrock:InvokeModelWithResponseStream",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "*"
+                    },
+                  - {
+                      - Action   = [
+                          - "polly:SynthesizeSpeech",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "*"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "voice-sales-agent-app-560ae1a4e330ee5efa40c14f83" -> null
+    }
+
+  # aws_iam_role_policy_attachment.collector_xray will be destroyed
+  - resource "aws_iam_role_policy_attachment" "collector_xray" {
+      - id         = "voice-sales-agent-adot-2765b6289797ef98be4392ccb0/arn:aws:iam::aws:policy/AWSXRayDaemonWriteAccess" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AWSXRayDaemonWriteAccess" -> null
+      - role       = "voice-sales-agent-adot-2765b6289797ef98be4392ccb0" -> null
+    }
+
+  # aws_iam_role_policy_attachment.execution will be destroyed
+  - resource "aws_iam_role_policy_attachment" "execution" {
+      - id         = "voice-sales-agent-exec-a002626626d39f94362024b6fd/arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy" -> null
+      - role       = "voice-sales-agent-exec-a002626626d39f94362024b6fd" -> null
+    }
+
+  # aws_internet_gateway.igw will be destroyed
+  - resource "aws_internet_gateway" "igw" {
+      - arn      = "arn:aws:ec2:ap-southeast-2:<ACCOUNT_ID>:internet-gateway/igw-03d69dc6647c952ac" -> null
+      - id       = "igw-03d69dc6647c952ac" -> null
+      - owner_id = "<ACCOUNT_ID>" -> null
+      - region   = "ap-southeast-2" -> null
+      - tags     = {} -> null
+      - tags_all = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - vpc_id   = "vpc-0c492d3dc4556f3f1" -> null
+    }
+
+  # aws_lb.main will be destroyed
+  - resource "aws_lb" "main" {
+      - arn                                                          = "arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:loadbalancer/app/voice-sales-agent/d3564ffbe7acffcd" -> null
+      - arn_suffix                                                   = "app/voice-sales-agent/d3564ffbe7acffcd" -> null
+      - client_keep_alive                                            = 3600 -> null
+      - desync_mitigation_mode                                       = "defensive" -> null
+      - dns_name                                                     = "voice-sales-agent-309012526.ap-southeast-2.elb.amazonaws.com" -> null
+      - drop_invalid_header_fields                                   = false -> null
+      - enable_cross_zone_load_balancing                             = true -> null
+      - enable_deletion_protection                                   = false -> null
+      - enable_http2                                                 = true -> null
+      - enable_prefix_for_ipv6_source_nat                            = "off" -> null
+      - enable_tls_version_and_cipher_suite_headers                  = false -> null
+      - enable_waf_fail_open                                         = false -> null
+      - enable_xff_client_port                                       = false -> null
+      - enable_zonal_shift                                           = false -> null
+      - id                                                           = "arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:loadbalancer/app/voice-sales-agent/d3564ffbe7acffcd" -> null
+      - idle_timeout                                                 = 120 -> null
+      - internal                                                     = false -> null
+      - ip_address_type                                              = "ipv4" -> null
+      - load_balancer_type                                           = "application" -> null
+      - name                                                         = "voice-sales-agent" -> null
+      - preserve_host_header                                         = false -> null
+      - region                                                       = "ap-southeast-2" -> null
+      - security_groups                                              = [
+          - "sg-0b80a60b39e34cdd3",
+        ] -> null
+      - subnets                                                      = [
+          - "subnet-074dc9dbcee769f8a",
+          - "subnet-07ad6cd0a74d813d7",
+        ] -> null
+      - tags                                                         = {} -> null
+      - tags_all                                                     = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - vpc_id                                                       = "vpc-0c492d3dc4556f3f1" -> null
+      - xff_header_processing_mode                                   = "append" -> null
+      - zone_id                                                      = "Z1GM3OXH4ZPM65" -> null
+        # (3 unchanged attributes hidden)
+
+      - access_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - connection_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - health_check_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - subnet_mapping {
+          - subnet_id            = "subnet-074dc9dbcee769f8a" -> null
+            # (4 unchanged attributes hidden)
+        }
+      - subnet_mapping {
+          - subnet_id            = "subnet-07ad6cd0a74d813d7" -> null
+            # (4 unchanged attributes hidden)
+        }
+    }
+
+  # aws_lb_listener.http will be destroyed
+  - resource "aws_lb_listener" "http" {
+      - arn                                                                 = "arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:listener/app/voice-sales-agent/d3564ffbe7acffcd/a7d571922218ce38" -> null
+      - id                                                                  = "arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:listener/app/voice-sales-agent/d3564ffbe7acffcd/a7d571922218ce38" -> null
+      - load_balancer_arn                                                   = "arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:loadbalancer/app/voice-sales-agent/d3564ffbe7acffcd" -> null
+      - port                                                                = 80 -> null
+      - protocol                                                            = "HTTP" -> null
+      - region                                                              = "ap-southeast-2" -> null
+      - routing_http_response_server_enabled                                = true -> null
+      - tags                                                                = {} -> null
+      - tags_all                                                            = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+        # (11 unchanged attributes hidden)
+
+      - default_action {
+          - order            = 1 -> null
+          - type             = "redirect" -> null
+            # (1 unchanged attribute hidden)
+
+          - redirect {
+              - host        = "#{host}" -> null
+              - path        = "/dashboard" -> null
+              - port        = "#{port}" -> null
+              - protocol    = "#{protocol}" -> null
+              - query       = "#{query}" -> null
+              - status_code = "HTTP_302" -> null
+            }
+        }
+    }
+
+  # aws_lb_listener_rule.bff will be destroyed
+  - resource "aws_lb_listener_rule" "bff" {
+      - arn          = "arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:listener-rule/app/voice-sales-agent/d3564ffbe7acffcd/a7d571922218ce38/8a6bc652a2ee64a4" -> null
+      - id           = "arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:listener-rule/app/voice-sales-agent/d3564ffbe7acffcd/a7d571922218ce38/8a6bc652a2ee64a4" -> null
+      - listener_arn = "arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:listener/app/voice-sales-agent/d3564ffbe7acffcd/a7d571922218ce38" -> null
+      - priority     = 10 -> null
+      - region       = "ap-southeast-2" -> null
+      - tags         = {} -> null
+      - tags_all     = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+
+      - action {
+          - order            = 1 -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:targetgroup/voice-sales-agent-bff/bcfb7d3ca7cc99c9" -> null
+          - type             = "forward" -> null
+        }
+
+      - condition {
+          - path_pattern {
+              - regex_values = [] -> null
+              - values       = [
+                  - "/api/*",
+                  - "/healthz",
+                  - "/w/*",
+                ] -> null
+            }
+        }
+    }
+
+  # aws_lb_listener_rule.dashboard will be destroyed
+  - resource "aws_lb_listener_rule" "dashboard" {
+      - arn          = "arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:listener-rule/app/voice-sales-agent/d3564ffbe7acffcd/a7d571922218ce38/defacb75a76a8f68" -> null
+      - id           = "arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:listener-rule/app/voice-sales-agent/d3564ffbe7acffcd/a7d571922218ce38/defacb75a76a8f68" -> null
+      - listener_arn = "arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:listener/app/voice-sales-agent/d3564ffbe7acffcd/a7d571922218ce38" -> null
+      - priority     = 20 -> null
+      - region       = "ap-southeast-2" -> null
+      - tags         = {} -> null
+      - tags_all     = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+
+      - action {
+          - order            = 1 -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:targetgroup/voice-sales-agent-dashboard/90631249adff8784" -> null
+          - type             = "forward" -> null
+        }
+
+      - condition {
+          - path_pattern {
+              - regex_values = [] -> null
+              - values       = [
+                  - "/dashboard",
+                  - "/dashboard/*",
+                ] -> null
+            }
+        }
+    }
+
+  # aws_lb_listener_rule.shop will be destroyed
+  - resource "aws_lb_listener_rule" "shop" {
+      - arn          = "arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:listener-rule/app/voice-sales-agent/d3564ffbe7acffcd/a7d571922218ce38/95d61cde2ba393fb" -> null
+      - id           = "arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:listener-rule/app/voice-sales-agent/d3564ffbe7acffcd/a7d571922218ce38/95d61cde2ba393fb" -> null
+      - listener_arn = "arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:listener/app/voice-sales-agent/d3564ffbe7acffcd/a7d571922218ce38" -> null
+      - priority     = 30 -> null
+      - region       = "ap-southeast-2" -> null
+      - tags         = {} -> null
+      - tags_all     = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+
+      - action {
+          - order            = 1 -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:targetgroup/voice-sales-agent-demo-shop/7b316915bd9e0b10" -> null
+          - type             = "forward" -> null
+        }
+
+      - condition {
+          - path_pattern {
+              - regex_values = [] -> null
+              - values       = [
+                  - "/shop",
+                  - "/shop/*",
+                ] -> null
+            }
+        }
+    }
+
+  # aws_lb_target_group.tg["bff"] will be destroyed
+  - resource "aws_lb_target_group" "tg" {
+      - arn                                = "arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:targetgroup/voice-sales-agent-bff/bcfb7d3ca7cc99c9" -> null
+      - arn_suffix                         = "targetgroup/voice-sales-agent-bff/bcfb7d3ca7cc99c9" -> null
+      - deregistration_delay               = "5" -> null
+      - id                                 = "arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:targetgroup/voice-sales-agent-bff/bcfb7d3ca7cc99c9" -> null
+      - ip_address_type                    = "ipv4" -> null
+      - lambda_multi_value_headers_enabled = false -> null
+      - load_balancer_arns                 = [
+          - "arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:loadbalancer/app/voice-sales-agent/d3564ffbe7acffcd",
+        ] -> null
+      - load_balancing_algorithm_type      = "round_robin" -> null
+      - load_balancing_anomaly_mitigation  = "off" -> null
+      - load_balancing_cross_zone_enabled  = "use_load_balancer_configuration" -> null
+      - name                               = "voice-sales-agent-bff" -> null
+      - port                               = 3000 -> null
+      - protocol                           = "HTTP" -> null
+      - protocol_version                   = "HTTP1" -> null
+      - proxy_protocol_v2                  = false -> null
+      - region                             = "ap-southeast-2" -> null
+      - slow_start                         = 0 -> null
+      - tags                               = {} -> null
+      - tags_all                           = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - target_control_port                = 0 -> null
+      - target_type                        = "ip" -> null
+      - vpc_id                             = "vpc-0c492d3dc4556f3f1" -> null
+        # (1 unchanged attribute hidden)
+
+      - health_check {
+          - enabled             = true -> null
+          - healthy_threshold   = 2 -> null
+          - interval            = 15 -> null
+          - matcher             = "200-399" -> null
+          - path                = "/healthz" -> null
+          - port                = "traffic-port" -> null
+          - protocol            = "HTTP" -> null
+          - timeout             = 5 -> null
+          - unhealthy_threshold = 5 -> null
+        }
+
+      - stickiness {
+          - cookie_duration = 86400 -> null
+          - enabled         = false -> null
+          - type            = "lb_cookie" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - target_failover {}
+
+      - target_group_health {
+          - dns_failover {
+              - minimum_healthy_targets_count      = "1" -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+          - unhealthy_state_routing {
+              - minimum_healthy_targets_count      = 1 -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+        }
+
+      - target_health_state {}
+    }
+
+  # aws_lb_target_group.tg["dashboard"] will be destroyed
+  - resource "aws_lb_target_group" "tg" {
+      - arn                                = "arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:targetgroup/voice-sales-agent-dashboard/90631249adff8784" -> null
+      - arn_suffix                         = "targetgroup/voice-sales-agent-dashboard/90631249adff8784" -> null
+      - deregistration_delay               = "5" -> null
+      - id                                 = "arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:targetgroup/voice-sales-agent-dashboard/90631249adff8784" -> null
+      - ip_address_type                    = "ipv4" -> null
+      - lambda_multi_value_headers_enabled = false -> null
+      - load_balancer_arns                 = [
+          - "arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:loadbalancer/app/voice-sales-agent/d3564ffbe7acffcd",
+        ] -> null
+      - load_balancing_algorithm_type      = "round_robin" -> null
+      - load_balancing_anomaly_mitigation  = "off" -> null
+      - load_balancing_cross_zone_enabled  = "use_load_balancer_configuration" -> null
+      - name                               = "voice-sales-agent-dashboard" -> null
+      - port                               = 3000 -> null
+      - protocol                           = "HTTP" -> null
+      - protocol_version                   = "HTTP1" -> null
+      - proxy_protocol_v2                  = false -> null
+      - region                             = "ap-southeast-2" -> null
+      - slow_start                         = 0 -> null
+      - tags                               = {} -> null
+      - tags_all                           = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - target_control_port                = 0 -> null
+      - target_type                        = "ip" -> null
+      - vpc_id                             = "vpc-0c492d3dc4556f3f1" -> null
+        # (1 unchanged attribute hidden)
+
+      - health_check {
+          - enabled             = true -> null
+          - healthy_threshold   = 2 -> null
+          - interval            = 15 -> null
+          - matcher             = "200-399" -> null
+          - path                = "/dashboard/login" -> null
+          - port                = "traffic-port" -> null
+          - protocol            = "HTTP" -> null
+          - timeout             = 5 -> null
+          - unhealthy_threshold = 5 -> null
+        }
+
+      - stickiness {
+          - cookie_duration = 86400 -> null
+          - enabled         = false -> null
+          - type            = "lb_cookie" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - target_failover {}
+
+      - target_group_health {
+          - dns_failover {
+              - minimum_healthy_targets_count      = "1" -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+          - unhealthy_state_routing {
+              - minimum_healthy_targets_count      = 1 -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+        }
+
+      - target_health_state {}
+    }
+
+  # aws_lb_target_group.tg["demo-shop"] will be destroyed
+  - resource "aws_lb_target_group" "tg" {
+      - arn                                = "arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:targetgroup/voice-sales-agent-demo-shop/7b316915bd9e0b10" -> null
+      - arn_suffix                         = "targetgroup/voice-sales-agent-demo-shop/7b316915bd9e0b10" -> null
+      - deregistration_delay               = "5" -> null
+      - id                                 = "arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:targetgroup/voice-sales-agent-demo-shop/7b316915bd9e0b10" -> null
+      - ip_address_type                    = "ipv4" -> null
+      - lambda_multi_value_headers_enabled = false -> null
+      - load_balancer_arns                 = [
+          - "arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:loadbalancer/app/voice-sales-agent/d3564ffbe7acffcd",
+        ] -> null
+      - load_balancing_algorithm_type      = "round_robin" -> null
+      - load_balancing_anomaly_mitigation  = "off" -> null
+      - load_balancing_cross_zone_enabled  = "use_load_balancer_configuration" -> null
+      - name                               = "voice-sales-agent-demo-shop" -> null
+      - port                               = 80 -> null
+      - protocol                           = "HTTP" -> null
+      - protocol_version                   = "HTTP1" -> null
+      - proxy_protocol_v2                  = false -> null
+      - region                             = "ap-southeast-2" -> null
+      - slow_start                         = 0 -> null
+      - tags                               = {} -> null
+      - tags_all                           = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - target_control_port                = 0 -> null
+      - target_type                        = "ip" -> null
+      - vpc_id                             = "vpc-0c492d3dc4556f3f1" -> null
+        # (1 unchanged attribute hidden)
+
+      - health_check {
+          - enabled             = true -> null
+          - healthy_threshold   = 2 -> null
+          - interval            = 15 -> null
+          - matcher             = "200-399" -> null
+          - path                = "/shop/index.html" -> null
+          - port                = "traffic-port" -> null
+          - protocol            = "HTTP" -> null
+          - timeout             = 5 -> null
+          - unhealthy_threshold = 5 -> null
+        }
+
+      - stickiness {
+          - cookie_duration = 86400 -> null
+          - enabled         = false -> null
+          - type            = "lb_cookie" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - target_failover {}
+
+      - target_group_health {
+          - dns_failover {
+              - minimum_healthy_targets_count      = "1" -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+          - unhealthy_state_routing {
+              - minimum_healthy_targets_count      = 1 -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+        }
+
+      - target_health_state {}
+    }
+
+  # aws_route_table.public will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:ap-southeast-2:<ACCOUNT_ID>:route-table/rtb-0441aa702c32bcf4c" -> null
+      - id               = "rtb-0441aa702c32bcf4c" -> null
+      - owner_id         = "<ACCOUNT_ID>" -> null
+      - propagating_vgws = [] -> null
+      - region           = "ap-southeast-2" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-03d69dc6647c952ac"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {} -> null
+      - tags_all         = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - vpc_id           = "vpc-0c492d3dc4556f3f1" -> null
+    }
+
+  # aws_route_table_association.public[0] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-088d0130cba830759" -> null
+      - region         = "ap-southeast-2" -> null
+      - route_table_id = "rtb-0441aa702c32bcf4c" -> null
+      - subnet_id      = "subnet-07ad6cd0a74d813d7" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.public[1] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-06011adc8d2ecc3a3" -> null
+      - region         = "ap-southeast-2" -> null
+      - route_table_id = "rtb-0441aa702c32bcf4c" -> null
+      - subnet_id      = "subnet-074dc9dbcee769f8a" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_s3_bucket.widget will be destroyed
+  - resource "aws_s3_bucket" "widget" {
+      - arn                         = "arn:aws:s3:::voice-sales-agent-widget-9255036a" -> null
+      - bucket                      = "voice-sales-agent-widget-9255036a" -> null
+      - bucket_domain_name          = "voice-sales-agent-widget-9255036a.s3.amazonaws.com" -> null
+      - bucket_namespace            = "global" -> null
+      - bucket_region               = "ap-southeast-2" -> null
+      - bucket_regional_domain_name = "voice-sales-agent-widget-9255036a.s3.ap-southeast-2.amazonaws.com" -> null
+      - force_destroy               = true -> null
+      - hosted_zone_id              = "Z1WCIGYICN2BYD" -> null
+      - id                          = "voice-sales-agent-widget-9255036a" -> null
+      - object_lock_enabled         = false -> null
+      - region                      = "ap-southeast-2" -> null
+      - request_payer               = "BucketOwner" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+        # (3 unchanged attributes hidden)
+
+      - grant {
+          - id          = "4b4327671aa2477ae2c5946bbaf90c8a7ed0a93e09403a735208677e98e8b08f" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = false -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "AES256" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = false -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # aws_s3_bucket_public_access_block.widget will be destroyed
+  - resource "aws_s3_bucket_public_access_block" "widget" {
+      - block_public_acls       = true -> null
+      - block_public_policy     = true -> null
+      - bucket                  = "voice-sales-agent-widget-9255036a" -> null
+      - id                      = "voice-sales-agent-widget-9255036a" -> null
+      - ignore_public_acls      = true -> null
+      - region                  = "ap-southeast-2" -> null
+      - restrict_public_buckets = true -> null
+    }
+
+  # aws_security_group.alb will be destroyed
+  - resource "aws_security_group" "alb" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:<ACCOUNT_ID>:security-group/sg-0b80a60b39e34cdd3" -> null
+      - description            = "Managed by Terraform" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - id                     = "sg-0b80a60b39e34cdd3" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "HTTP from the internet (public showcase endpoint)"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 80
+            },
+        ] -> null
+      - name                   = "voice-sales-agent-alb-<ACCOUNT_ID>ba011345b432bb" -> null
+      - name_prefix            = "voice-sales-agent-alb-" -> null
+      - owner_id               = "<ACCOUNT_ID>" -> null
+      - region                 = "ap-southeast-2" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {} -> null
+      - tags_all               = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - vpc_id                 = "vpc-0c492d3dc4556f3f1" -> null
+    }
+
+  # aws_security_group.app will be destroyed
+  - resource "aws_security_group" "app" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:<ACCOUNT_ID>:security-group/sg-0d61232807e37926f" -> null
+      - description            = "Managed by Terraform" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - id                     = "sg-0d61232807e37926f" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = []
+              - description      = "ALB to app containers"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-0b80a60b39e34cdd3",
+                ]
+              - self             = false
+              - to_port          = 65535
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "service-to-service (Cloud Map)"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = true
+              - to_port          = 65535
+            },
+        ] -> null
+      - name                   = "voice-sales-agent-app-4f394714956e8ea83b8f6d6d03" -> null
+      - name_prefix            = "voice-sales-agent-app-" -> null
+      - owner_id               = "<ACCOUNT_ID>" -> null
+      - region                 = "ap-southeast-2" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {} -> null
+      - tags_all               = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - vpc_id                 = "vpc-0c492d3dc4556f3f1" -> null
+    }
+
+  # aws_security_group.cache will be destroyed
+  - resource "aws_security_group" "cache" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:<ACCOUNT_ID>:security-group/sg-07b5a43eed17f5047" -> null
+      - description            = "Managed by Terraform" -> null
+      - egress                 = [] -> null
+      - id                     = "sg-07b5a43eed17f5047" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = []
+              - description      = "Redis from the app tier only"
+              - from_port        = 6379
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-0d61232807e37926f",
+                ]
+              - self             = false
+              - to_port          = 6379
+            },
+        ] -> null
+      - name                   = "voice-sales-agent-cache-c758c0590c55d6f440a1d7c517" -> null
+      - name_prefix            = "voice-sales-agent-cache-" -> null
+      - owner_id               = "<ACCOUNT_ID>" -> null
+      - region                 = "ap-southeast-2" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {} -> null
+      - tags_all               = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - vpc_id                 = "vpc-0c492d3dc4556f3f1" -> null
+    }
+
+  # aws_security_group.db will be destroyed
+  - resource "aws_security_group" "db" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:<ACCOUNT_ID>:security-group/sg-086cdbcae14f08db6" -> null
+      - description            = "Managed by Terraform" -> null
+      - egress                 = [] -> null
+      - id                     = "sg-086cdbcae14f08db6" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = []
+              - description      = "Postgres from the app tier only"
+              - from_port        = 5432
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-0d61232807e37926f",
+                ]
+              - self             = false
+              - to_port          = 5432
+            },
+        ] -> null
+      - name                   = "voice-sales-agent-db-630d24cc860d4ba9f258fcb848" -> null
+      - name_prefix            = "voice-sales-agent-db-" -> null
+      - owner_id               = "<ACCOUNT_ID>" -> null
+      - region                 = "ap-southeast-2" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {} -> null
+      - tags_all               = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - vpc_id                 = "vpc-0c492d3dc4556f3f1" -> null
+    }
+
+  # aws_service_discovery_private_dns_namespace.ns will be destroyed
+  - resource "aws_service_discovery_private_dns_namespace" "ns" {
+      - arn         = "arn:aws:servicediscovery:ap-southeast-2:<ACCOUNT_ID>:namespace/ns-wgig3e22nvrdjxhs" -> null
+      - hosted_zone = "Z0785843BCSDIJ6GGYNJ" -> null
+      - id          = "ns-wgig3e22nvrdjxhs" -> null
+      - name        = "vsa.local" -> null
+      - region      = "ap-southeast-2" -> null
+      - tags        = {} -> null
+      - tags_all    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - vpc         = "vpc-0c492d3dc4556f3f1" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_service_discovery_service.svc["bff"] will be destroyed
+  - resource "aws_service_discovery_service" "svc" {
+      - arn           = "arn:aws:servicediscovery:ap-southeast-2:<ACCOUNT_ID>:service/srv-6hh6ftutcxzdgkdh" -> null
+      - force_destroy = false -> null
+      - id            = "srv-6hh6ftutcxzdgkdh" -> null
+      - name          = "bff" -> null
+      - namespace_id  = "ns-wgig3e22nvrdjxhs" -> null
+      - region        = "ap-southeast-2" -> null
+      - tags          = {} -> null
+      - tags_all      = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - type          = "DNS_HTTP" -> null
+        # (1 unchanged attribute hidden)
+
+      - dns_config {
+          - namespace_id   = "ns-wgig3e22nvrdjxhs" -> null
+          - routing_policy = "MULTIVALUE" -> null
+
+          - dns_records {
+              - ttl  = 10 -> null
+              - type = "A" -> null
+            }
+        }
+    }
+
+  # aws_service_discovery_service.svc["conversation"] will be destroyed
+  - resource "aws_service_discovery_service" "svc" {
+      - arn           = "arn:aws:servicediscovery:ap-southeast-2:<ACCOUNT_ID>:service/srv-s2eetlwczwbwwdjl" -> null
+      - force_destroy = false -> null
+      - id            = "srv-s2eetlwczwbwwdjl" -> null
+      - name          = "conversation" -> null
+      - namespace_id  = "ns-wgig3e22nvrdjxhs" -> null
+      - region        = "ap-southeast-2" -> null
+      - tags          = {} -> null
+      - tags_all      = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - type          = "DNS_HTTP" -> null
+        # (1 unchanged attribute hidden)
+
+      - dns_config {
+          - namespace_id   = "ns-wgig3e22nvrdjxhs" -> null
+          - routing_policy = "MULTIVALUE" -> null
+
+          - dns_records {
+              - ttl  = 10 -> null
+              - type = "A" -> null
+            }
+        }
+    }
+
+  # aws_service_discovery_service.svc["dashboard"] will be destroyed
+  - resource "aws_service_discovery_service" "svc" {
+      - arn           = "arn:aws:servicediscovery:ap-southeast-2:<ACCOUNT_ID>:service/srv-a7uzvk6pgmrjte2f" -> null
+      - force_destroy = false -> null
+      - id            = "srv-a7uzvk6pgmrjte2f" -> null
+      - name          = "dashboard" -> null
+      - namespace_id  = "ns-wgig3e22nvrdjxhs" -> null
+      - region        = "ap-southeast-2" -> null
+      - tags          = {} -> null
+      - tags_all      = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - type          = "DNS_HTTP" -> null
+        # (1 unchanged attribute hidden)
+
+      - dns_config {
+          - namespace_id   = "ns-wgig3e22nvrdjxhs" -> null
+          - routing_policy = "MULTIVALUE" -> null
+
+          - dns_records {
+              - ttl  = 10 -> null
+              - type = "A" -> null
+            }
+        }
+    }
+
+  # aws_service_discovery_service.svc["demo-shop"] will be destroyed
+  - resource "aws_service_discovery_service" "svc" {
+      - arn           = "arn:aws:servicediscovery:ap-southeast-2:<ACCOUNT_ID>:service/srv-xkmeap6sqvcravpp" -> null
+      - force_destroy = false -> null
+      - id            = "srv-xkmeap6sqvcravpp" -> null
+      - name          = "demo-shop" -> null
+      - namespace_id  = "ns-wgig3e22nvrdjxhs" -> null
+      - region        = "ap-southeast-2" -> null
+      - tags          = {} -> null
+      - tags_all      = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - type          = "DNS_HTTP" -> null
+        # (1 unchanged attribute hidden)
+
+      - dns_config {
+          - namespace_id   = "ns-wgig3e22nvrdjxhs" -> null
+          - routing_policy = "MULTIVALUE" -> null
+
+          - dns_records {
+              - ttl  = 10 -> null
+              - type = "A" -> null
+            }
+        }
+    }
+
+  # aws_service_discovery_service.svc["mock-shopify"] will be destroyed
+  - resource "aws_service_discovery_service" "svc" {
+      - arn           = "arn:aws:servicediscovery:ap-southeast-2:<ACCOUNT_ID>:service/srv-f2flwtjvwhw2ppha" -> null
+      - force_destroy = false -> null
+      - id            = "srv-f2flwtjvwhw2ppha" -> null
+      - name          = "mock-shopify" -> null
+      - namespace_id  = "ns-wgig3e22nvrdjxhs" -> null
+      - region        = "ap-southeast-2" -> null
+      - tags          = {} -> null
+      - tags_all      = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - type          = "DNS_HTTP" -> null
+        # (1 unchanged attribute hidden)
+
+      - dns_config {
+          - namespace_id   = "ns-wgig3e22nvrdjxhs" -> null
+          - routing_policy = "MULTIVALUE" -> null
+
+          - dns_records {
+              - ttl  = 10 -> null
+              - type = "A" -> null
+            }
+        }
+    }
+
+  # aws_service_discovery_service.svc["otel-collector"] will be destroyed
+  - resource "aws_service_discovery_service" "svc" {
+      - arn           = "arn:aws:servicediscovery:ap-southeast-2:<ACCOUNT_ID>:service/srv-nmi5ysr46n6s43bv" -> null
+      - force_destroy = false -> null
+      - id            = "srv-nmi5ysr46n6s43bv" -> null
+      - name          = "otel-collector" -> null
+      - namespace_id  = "ns-wgig3e22nvrdjxhs" -> null
+      - region        = "ap-southeast-2" -> null
+      - tags          = {} -> null
+      - tags_all      = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - type          = "DNS_HTTP" -> null
+        # (1 unchanged attribute hidden)
+
+      - dns_config {
+          - namespace_id   = "ns-wgig3e22nvrdjxhs" -> null
+          - routing_policy = "MULTIVALUE" -> null
+
+          - dns_records {
+              - ttl  = 10 -> null
+              - type = "A" -> null
+            }
+        }
+    }
+
+  # aws_service_discovery_service.svc["recommender"] will be destroyed
+  - resource "aws_service_discovery_service" "svc" {
+      - arn           = "arn:aws:servicediscovery:ap-southeast-2:<ACCOUNT_ID>:service/srv-teyfqvrjv4yltyrz" -> null
+      - force_destroy = false -> null
+      - id            = "srv-teyfqvrjv4yltyrz" -> null
+      - name          = "recommender" -> null
+      - namespace_id  = "ns-wgig3e22nvrdjxhs" -> null
+      - region        = "ap-southeast-2" -> null
+      - tags          = {} -> null
+      - tags_all      = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - type          = "DNS_HTTP" -> null
+        # (1 unchanged attribute hidden)
+
+      - dns_config {
+          - namespace_id   = "ns-wgig3e22nvrdjxhs" -> null
+          - routing_policy = "MULTIVALUE" -> null
+
+          - dns_records {
+              - ttl  = 10 -> null
+              - type = "A" -> null
+            }
+        }
+    }
+
+  # aws_service_discovery_service.svc["scraper"] will be destroyed
+  - resource "aws_service_discovery_service" "svc" {
+      - arn           = "arn:aws:servicediscovery:ap-southeast-2:<ACCOUNT_ID>:service/srv-nz7b76nmil7xp2az" -> null
+      - force_destroy = false -> null
+      - id            = "srv-nz7b76nmil7xp2az" -> null
+      - name          = "scraper" -> null
+      - namespace_id  = "ns-wgig3e22nvrdjxhs" -> null
+      - region        = "ap-southeast-2" -> null
+      - tags          = {} -> null
+      - tags_all      = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - type          = "DNS_HTTP" -> null
+        # (1 unchanged attribute hidden)
+
+      - dns_config {
+          - namespace_id   = "ns-wgig3e22nvrdjxhs" -> null
+          - routing_policy = "MULTIVALUE" -> null
+
+          - dns_records {
+              - ttl  = 10 -> null
+              - type = "A" -> null
+            }
+        }
+    }
+
+  # aws_subnet.public[0] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:<ACCOUNT_ID>:subnet/subnet-07ad6cd0a74d813d7" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2a" -> null
+      - availability_zone_id                           = "apse2-az1" -> null
+      - cidr_block                                     = "10.20.0.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-07ad6cd0a74d813d7" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "<ACCOUNT_ID>" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "ap-southeast-2" -> null
+      - tags                                           = {
+          - "Name" = "voice-sales-agent-public-0"
+        } -> null
+      - tags_all                                       = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "voice-sales-agent-public-0"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - vpc_id                                         = "vpc-0c492d3dc4556f3f1" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_subnet.public[1] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:<ACCOUNT_ID>:subnet/subnet-074dc9dbcee769f8a" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2b" -> null
+      - availability_zone_id                           = "apse2-az3" -> null
+      - cidr_block                                     = "10.20.1.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-074dc9dbcee769f8a" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "<ACCOUNT_ID>" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "ap-southeast-2" -> null
+      - tags                                           = {
+          - "Name" = "voice-sales-agent-public-1"
+        } -> null
+      - tags_all                                       = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "voice-sales-agent-public-1"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+      - vpc_id                                         = "vpc-0c492d3dc4556f3f1" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_vpc.main will be destroyed
+  - resource "aws_vpc" "main" {
+      - arn                                  = "arn:aws:ec2:ap-southeast-2:<ACCOUNT_ID>:vpc/vpc-0c492d3dc4556f3f1" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.20.0.0/16" -> null
+      - default_network_acl_id               = "acl-0bab7c214517a38f5" -> null
+      - default_route_table_id               = "rtb-0ab4834bf12960375" -> null
+      - default_security_group_id            = "sg-0ba6c4b853c1303ab" -> null
+      - dhcp_options_id                      = "dopt-004c544f38b1fd363" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-0c492d3dc4556f3f1" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-0ab4834bf12960375" -> null
+      - network_firewall_association         = [] -> null
+      - owner_id                             = "<ACCOUNT_ID>" -> null
+      - region                               = "ap-southeast-2" -> null
+      - tags                                 = {
+          - "Name" = "voice-sales-agent"
+        } -> null
+      - tags_all                             = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "voice-sales-agent"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "voice-sales-agent"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # random_id.suffix will be destroyed
+  - resource "random_id" "suffix" {
+      - b64_std     = "klUDag==" -> null
+      - b64_url     = "klUDag" -> null
+      - byte_length = 4 -> null
+      - dec         = "2455044970" -> null
+      - hex         = "9255036a" -> null
+      - id          = "klUDag" -> null
+    }
+
+  # random_password.ar_deterministic will be destroyed
+  - resource "random_password" "ar_deterministic" {
+      - bcrypt_hash = (sensitive value) -> null
+      - id          = "none" -> null
+      - length      = 32 -> null
+      - lower       = true -> null
+      - min_lower   = 0 -> null
+      - min_numeric = 0 -> null
+      - min_special = 0 -> null
+      - min_upper   = 0 -> null
+      - number      = true -> null
+      - numeric     = true -> null
+      - result      = (sensitive value) -> null
+      - special     = false -> null
+      - upper       = true -> null
+    }
+
+  # random_password.ar_primary will be destroyed
+  - resource "random_password" "ar_primary" {
+      - bcrypt_hash = (sensitive value) -> null
+      - id          = "none" -> null
+      - length      = 32 -> null
+      - lower       = true -> null
+      - min_lower   = 0 -> null
+      - min_numeric = 0 -> null
+      - min_special = 0 -> null
+      - min_upper   = 0 -> null
+      - number      = true -> null
+      - numeric     = true -> null
+      - result      = (sensitive value) -> null
+      - special     = false -> null
+      - upper       = true -> null
+    }
+
+  # random_password.ar_salt will be destroyed
+  - resource "random_password" "ar_salt" {
+      - bcrypt_hash = (sensitive value) -> null
+      - id          = "none" -> null
+      - length      = 32 -> null
+      - lower       = true -> null
+      - min_lower   = 0 -> null
+      - min_numeric = 0 -> null
+      - min_special = 0 -> null
+      - min_upper   = 0 -> null
+      - number      = true -> null
+      - numeric     = true -> null
+      - result      = (sensitive value) -> null
+      - special     = false -> null
+      - upper       = true -> null
+    }
+
+  # random_password.db will be destroyed
+  - resource "random_password" "db" {
+      - bcrypt_hash = (sensitive value) -> null
+      - id          = "none" -> null
+      - length      = 24 -> null
+      - lower       = true -> null
+      - min_lower   = 0 -> null
+      - min_numeric = 0 -> null
+      - min_special = 0 -> null
+      - min_upper   = 0 -> null
+      - number      = true -> null
+      - numeric     = true -> null
+      - result      = (sensitive value) -> null
+      - special     = false -> null
+      - upper       = true -> null
+    }
+
+  # random_password.jwt will be destroyed
+  - resource "random_password" "jwt" {
+      - bcrypt_hash = (sensitive value) -> null
+      - id          = "none" -> null
+      - length      = 48 -> null
+      - lower       = true -> null
+      - min_lower   = 0 -> null
+      - min_numeric = 0 -> null
+      - min_special = 0 -> null
+      - min_upper   = 0 -> null
+      - number      = true -> null
+      - numeric     = true -> null
+      - result      = (sensitive value) -> null
+      - special     = false -> null
+      - upper       = true -> null
+    }
+
+  # random_password.secret_key_base will be destroyed
+  - resource "random_password" "secret_key_base" {
+      - bcrypt_hash = (sensitive value) -> null
+      - id          = "none" -> null
+      - length      = 96 -> null
+      - lower       = true -> null
+      - min_lower   = 0 -> null
+      - min_numeric = 0 -> null
+      - min_special = 0 -> null
+      - min_upper   = 0 -> null
+      - number      = true -> null
+      - numeric     = true -> null
+      - result      = (sensitive value) -> null
+      - special     = false -> null
+      - upper       = true -> null
+    }
+
+  # random_password.service_token will be destroyed
+  - resource "random_password" "service_token" {
+      - bcrypt_hash = (sensitive value) -> null
+      - id          = "none" -> null
+      - length      = 32 -> null
+      - lower       = true -> null
+      - min_lower   = 0 -> null
+      - min_numeric = 0 -> null
+      - min_special = 0 -> null
+      - min_upper   = 0 -> null
+      - number      = true -> null
+      - numeric     = true -> null
+      - result      = (sensitive value) -> null
+      - special     = false -> null
+      - upper       = true -> null
+    }
+
+  # random_password.webhook will be destroyed
+  - resource "random_password" "webhook" {
+      - bcrypt_hash = (sensitive value) -> null
+      - id          = "none" -> null
+      - length      = 32 -> null
+      - lower       = true -> null
+      - min_lower   = 0 -> null
+      - min_numeric = 0 -> null
+      - min_special = 0 -> null
+      - min_upper   = 0 -> null
+      - number      = true -> null
+      - numeric     = true -> null
+      - result      = (sensitive value) -> null
+      - special     = false -> null
+      - upper       = true -> null
+    }
+
+Plan: 0 to add, 0 to change, 82 to destroy.
+
+Changes to Outputs:
+  - alb_url                    = "http://voice-sales-agent-309012526.ap-southeast-2.elb.amazonaws.com" -> null
+  - cloudfront_distribution_id = "" -> null
+  - cluster                    = "voice-sales-agent" -> null
+  - db_endpoint                = "voice-sales-agent.cjkyou6iwjjs.ap-southeast-2.rds.amazonaws.com" -> null
+  - ecr_registry               = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com" -> null
+  - ecr_repositories           = {
+      - bff            = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/voice-sales-agent/bff"
+      - conversation   = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/voice-sales-agent/conversation"
+      - dashboard      = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/voice-sales-agent/dashboard"
+      - demo-shop      = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/voice-sales-agent/demo-shop"
+      - mock-shopify   = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/voice-sales-agent/mock-shopify"
+      - otel-collector = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/voice-sales-agent/otel-collector"
+      - recommender    = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/voice-sales-agent/recommender"
+      - scraper        = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/voice-sales-agent/scraper"
+    } -> null
+  - redis_endpoint             = "voice-sales-agent.2auimy.0001.apse2.cache.amazonaws.com" -> null
+  - region                     = "ap-southeast-2" -> null
+  - services                   = [
+      - "bff",
+      - "conversation",
+      - "dashboard",
+      - "demo-shop",
+      - "mock-shopify",
+      - "otel-collector",
+      - "recommender",
+      - "scraper",
+    ] -> null
+  - widget_bucket              = "voice-sales-agent-widget-9255036a" -> null
+  - widget_cdn_url             = "http://voice-sales-agent-309012526.ap-southeast-2.elb.amazonaws.com/shop/widget.js" -> null
+aws_route_table_association.public[0]: Destroying... [id=rtbassoc-088d0130cba830759]
+aws_ecr_repository.repo["demo-shop"]: Destroying... [id=voice-sales-agent/demo-shop]
+aws_ecr_repository.repo["dashboard"]: Destroying... [id=voice-sales-agent/dashboard]
+aws_ecr_repository.repo["bff"]: Destroying... [id=voice-sales-agent/bff]
+aws_ecr_repository.repo["scraper"]: Destroying... [id=voice-sales-agent/scraper]
+aws_route_table_association.public[1]: Destroying... [id=rtbassoc-06011adc8d2ecc3a3]
+aws_ecs_service.svc["scraper"]: Destroying... [id=arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/scraper]
+aws_ecs_service.svc["mock-shopify"]: Destroying... [id=arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/mock-shopify]
+aws_ecs_service.svc["demo-shop"]: Destroying... [id=arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/demo-shop]
+aws_ecs_service.svc["dashboard"]: Destroying... [id=arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/dashboard]
+aws_ecr_repository.repo["dashboard"]: Destruction complete after 1s
+aws_ecr_repository.repo["demo-shop"]: Destruction complete after 1s
+aws_ecr_repository.repo["bff"]: Destruction complete after 1s
+aws_ecr_repository.repo["scraper"]: Destruction complete after 1s
+aws_lb_listener_rule.shop: Destroying... [id=arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:listener-rule/app/voice-sales-agent/d3564ffbe7acffcd/a7d571922218ce38/95d61cde2ba393fb]
+aws_ecs_service.svc["recommender"]: Destroying... [id=arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/recommender]
+aws_route_table_association.public[0]: Destruction complete after 1s
+aws_s3_bucket_public_access_block.widget: Destroying... [id=voice-sales-agent-widget-9255036a]
+aws_ecr_repository.repo["recommender"]: Destroying... [id=voice-sales-agent/recommender]
+aws_ecr_repository.repo["otel-collector"]: Destroying... [id=voice-sales-agent/otel-collector]
+aws_route_table_association.public[1]: Destruction complete after 1s
+aws_iam_role_policy_attachment.collector_xray: Destroying... [id=voice-sales-agent-adot-2765b6289797ef98be4392ccb0/arn:aws:iam::aws:policy/AWSXRayDaemonWriteAccess]
+aws_ecr_repository.repo["recommender"]: Destruction complete after 1s
+aws_ecr_repository.repo["otel-collector"]: Destruction complete after 1s
+aws_iam_role_policy_attachment.execution: Destroying... [id=voice-sales-agent-exec-a002626626d39f94362024b6fd/arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy]
+aws_ecs_service.svc["bff"]: Destroying... [id=arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/bff]
+aws_s3_bucket_public_access_block.widget: Destruction complete after 1s
+aws_iam_role_policy.app: Destroying... [id=voice-sales-agent-app-560ae1a4e330ee5efa40c14f83:terraform-654b02b11bae42486240d7503b]
+aws_iam_role_policy_attachment.collector_xray: Destruction complete after 1s
+aws_ecs_service.svc["conversation"]: Destroying... [id=arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/conversation]
+aws_lb_listener_rule.shop: Destruction complete after 2s
+aws_lb_listener_rule.bff: Destroying... [id=arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:listener-rule/app/voice-sales-agent/d3564ffbe7acffcd/a7d571922218ce38/8a6bc652a2ee64a4]
+aws_iam_role_policy_attachment.execution: Destruction complete after 1s
+aws_lb_listener_rule.dashboard: Destroying... [id=arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:listener-rule/app/voice-sales-agent/d3564ffbe7acffcd/a7d571922218ce38/defacb75a76a8f68]
+aws_iam_role_policy.app: Destruction complete after 1s
+aws_ecr_repository.repo["conversation"]: Destroying... [id=voice-sales-agent/conversation]
+aws_lb_listener_rule.bff: Destruction complete after 0s
+aws_ecr_repository.repo["mock-shopify"]: Destroying... [id=voice-sales-agent/mock-shopify]
+aws_lb_listener_rule.dashboard: Destruction complete after 1s
+aws_ecs_service.svc["otel-collector"]: Destroying... [id=arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/otel-collector]
+aws_ecr_repository.repo["conversation"]: Destruction complete after 1s
+aws_route_table.public: Destroying... [id=rtb-0441aa702c32bcf4c]
+aws_ecr_repository.repo["mock-shopify"]: Destruction complete after 1s
+aws_ecs_service.svc["scraper"]: Destruction complete after 6s
+aws_route_table.public: Destruction complete after 2s
+aws_internet_gateway.igw: Destroying... [id=igw-03d69dc6647c952ac]
+aws_ecs_service.svc["dashboard"]: Destruction complete after 19s
+aws_ecs_service.svc["mock-shopify"]: Destruction complete after 19s
+aws_ecs_service.svc["conversation"]: Destruction complete after 18s
+aws_ecs_service.svc["otel-collector"]: Destruction complete after 18s
+aws_ecs_service.svc["recommender"]: Destruction complete after 29s
+aws_ecs_service.svc["demo-shop"]: Destruction complete after 40s
+aws_ecs_service.svc["bff"]: Destruction complete after 39s
+aws_service_discovery_service.svc["conversation"]: Destroying... [id=srv-s2eetlwczwbwwdjl]
+aws_service_discovery_service.svc["recommender"]: Destroying... [id=srv-teyfqvrjv4yltyrz]
+aws_ecs_task_definition.svc["demo-shop"]: Destroying... [id=voice-sales-agent-demo-shop]
+aws_ecs_task_definition.svc["otel-collector"]: Destroying... [id=voice-sales-agent-otel-collector]
+aws_service_discovery_service.svc["dashboard"]: Destroying... [id=srv-a7uzvk6pgmrjte2f]
+aws_service_discovery_service.svc["otel-collector"]: Destroying... [id=srv-nmi5ysr46n6s43bv]
+aws_ecs_task_definition.svc["dashboard"]: Destroying... [id=voice-sales-agent-dashboard]
+aws_ecs_task_definition.svc["mock-shopify"]: Destroying... [id=voice-sales-agent-mock-shopify]
+aws_ecs_task_definition.svc["scraper"]: Destroying... [id=voice-sales-agent-scraper]
+aws_ecs_task_definition.svc["otel-collector"]: Destruction complete after 1s
+aws_ecs_task_definition.svc["dashboard"]: Destruction complete after 1s
+aws_ecs_task_definition.svc["conversation"]: Destroying... [id=voice-sales-agent-conversation]
+aws_service_discovery_service.svc["bff"]: Destroying... [id=srv-6hh6ftutcxzdgkdh]
+aws_ecs_task_definition.svc["demo-shop"]: Destruction complete after 1s
+aws_service_discovery_service.svc["mock-shopify"]: Destroying... [id=srv-f2flwtjvwhw2ppha]
+aws_ecs_task_definition.svc["mock-shopify"]: Destruction complete after 1s
+aws_ecs_task_definition.svc["bff"]: Destroying... [id=voice-sales-agent-bff]
+aws_ecs_task_definition.svc["scraper"]: Destruction complete after 1s
+aws_lb_target_group.tg["bff"]: Destroying... [id=arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:targetgroup/voice-sales-agent-bff/bcfb7d3ca7cc99c9]
+aws_ecs_task_definition.svc["conversation"]: Destruction complete after 0s
+aws_service_discovery_service.svc["demo-shop"]: Destroying... [id=srv-xkmeap6sqvcravpp]
+aws_service_discovery_service.svc["dashboard"]: Destruction complete after 2s
+aws_ecs_task_definition.svc["recommender"]: Destroying... [id=voice-sales-agent-recommender]
+aws_service_discovery_service.svc["recommender"]: Destruction complete after 2s
+aws_service_discovery_service.svc["bff"]: Destruction complete after 1s
+aws_service_discovery_service.svc["conversation"]: Destruction complete after 2s
+aws_lb_listener.http: Destroying... [id=arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:listener/app/voice-sales-agent/d3564ffbe7acffcd/a7d571922218ce38]
+aws_lb_target_group.tg["demo-shop"]: Destroying... [id=arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:targetgroup/voice-sales-agent-demo-shop/7b316915bd9e0b10]
+aws_ecs_cluster.main: Destroying... [id=arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:cluster/voice-sales-agent]
+aws_ecs_task_definition.svc["bff"]: Destruction complete after 1s
+aws_service_discovery_service.svc["mock-shopify"]: Destruction complete after 1s
+aws_service_discovery_service.svc["scraper"]: Destroying... [id=srv-nz7b76nmil7xp2az]
+aws_service_discovery_service.svc["otel-collector"]: Destruction complete after 2s
+aws_lb_target_group.tg["dashboard"]: Destroying... [id=arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:targetgroup/voice-sales-agent-dashboard/90631249adff8784]
+aws_lb_target_group.tg["bff"]: Destruction complete after 1s
+aws_ecs_task_definition.svc["recommender"]: Destruction complete after 0s
+aws_cloudwatch_log_group.svc["conversation"]: Destroying... [id=/voice-sales-agent/conversation]
+aws_cloudwatch_log_group.svc["mock-shopify"]: Destroying... [id=/voice-sales-agent/mock-shopify]
+aws_iam_role.execution: Destroying... [id=voice-sales-agent-exec-a002626626d39f94362024b6fd]
+aws_service_discovery_service.svc["demo-shop"]: Destruction complete after 0s
+aws_cloudwatch_log_group.svc["scraper"]: Destroying... [id=/voice-sales-agent/scraper]
+aws_lb_listener.http: Destruction complete after 0s
+aws_cloudwatch_log_group.svc["demo-shop"]: Destroying... [id=/voice-sales-agent/demo-shop]
+aws_service_discovery_service.svc["scraper"]: Destruction complete after 0s
+aws_cloudwatch_log_group.svc["recommender"]: Destroying... [id=/voice-sales-agent/recommender]
+aws_lb_target_group.tg["demo-shop"]: Destruction complete after 0s
+aws_iam_role.collector: Destroying... [id=voice-sales-agent-adot-2765b6289797ef98be4392ccb0]
+aws_ecs_cluster.main: Destruction complete after 0s
+aws_cloudwatch_log_group.svc["dashboard"]: Destroying... [id=/voice-sales-agent/dashboard]
+aws_lb_target_group.tg["dashboard"]: Destruction complete after 0s
+aws_cloudwatch_log_group.svc["otel-collector"]: Destroying... [id=/voice-sales-agent/otel-collector]
+aws_iam_role.execution: Destruction complete after 1s
+aws_iam_role.app: Destroying... [id=voice-sales-agent-app-560ae1a4e330ee5efa40c14f83]
+aws_iam_role.collector: Destruction complete after 1s
+aws_cloudwatch_log_group.svc["bff"]: Destroying... [id=/voice-sales-agent/bff]
+aws_cloudwatch_log_group.svc["mock-shopify"]: Destruction complete after 1s
+aws_cloudwatch_log_group.svc["scraper"]: Destruction complete after 1s
+aws_cloudwatch_log_group.svc["conversation"]: Destruction complete after 1s
+aws_service_discovery_private_dns_namespace.ns: Destroying... [id=ns-wgig3e22nvrdjxhs]
+aws_cloudwatch_log_group.svc["demo-shop"]: Destruction complete after 1s
+aws_iam_role.app: Destruction complete after 1s
+aws_cloudwatch_log_group.svc["recommender"]: Destruction complete after 2s
+aws_cloudwatch_log_group.svc["otel-collector"]: Destruction complete after 2s
+aws_cloudwatch_log_group.svc["bff"]: Destruction complete after 1s
+aws_cloudwatch_log_group.svc["dashboard"]: Destruction complete after 2s
+aws_elasticache_cluster.redis: Destroying... [id=voice-sales-agent]
+random_password.webhook: Destroying... [id=none]
+random_password.secret_key_base: Destroying... [id=none]
+random_password.ar_salt: Destroying... [id=none]
+aws_s3_bucket.widget: Destroying... [id=voice-sales-agent-widget-9255036a]
+aws_lb.main: Destroying... [id=arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:loadbalancer/app/voice-sales-agent/d3564ffbe7acffcd]
+aws_db_instance.pg: Destroying... [id=db-FMBSUGRQMJHDSFHF6ED6CWSDGE]
+random_password.service_token: Destroying... [id=none]
+random_password.webhook: Destruction complete after 0s
+random_password.service_token: Destruction complete after 0s
+random_password.ar_salt: Destruction complete after 0s
+random_password.secret_key_base: Destruction complete after 0s
+random_password.ar_primary: Destroying... [id=none]
+random_password.jwt: Destroying... [id=none]
+random_password.ar_primary: Destruction complete after 0s
+random_password.ar_deterministic: Destroying... [id=none]
+random_password.jwt: Destruction complete after 0s
+random_password.ar_deterministic: Destruction complete after 0s
+aws_s3_bucket.widget: Destruction complete after 1s
+random_id.suffix: Destroying... [id=klUDag]
+random_id.suffix: Destruction complete after 0s
+aws_lb.main: Destruction complete after 21s
+aws_internet_gateway.igw: Destruction complete after 1m2s
+aws_service_discovery_private_dns_namespace.ns: Destruction complete after 47s
+aws_db_instance.pg: Destruction complete after 1m55s
+aws_db_subnet_group.db: Destroying... [id=voice-sales-agent]
+aws_security_group.db: Destroying... [id=sg-086cdbcae14f08db6]
+random_password.db: Destroying... [id=none]
+random_password.db: Destruction complete after 0s
+aws_db_subnet_group.db: Destruction complete after 1s
+aws_security_group.db: Destruction complete after 3s
+aws_elasticache_cluster.redis: Destruction complete after 3m50s
+aws_elasticache_subnet_group.cache: Destroying... [id=voice-sales-agent]
+aws_security_group.cache: Destroying... [id=sg-07b5a43eed17f5047]
+aws_elasticache_subnet_group.cache: Destruction complete after 1s
+aws_subnet.public[0]: Destroying... [id=subnet-07ad6cd0a74d813d7]
+aws_subnet.public[1]: Destroying... [id=subnet-074dc9dbcee769f8a]
+aws_subnet.public[1]: Destruction complete after 2s
+aws_subnet.public[0]: Destruction complete after 2s
+aws_security_group.cache: Destruction complete after 3s
+aws_security_group.app: Destroying... [id=sg-0d61232807e37926f]
+aws_security_group.app: Destruction complete after 1s
+aws_security_group.alb: Destroying... [id=sg-0b80a60b39e34cdd3]
+aws_security_group.alb: Destruction complete after 1s
+aws_vpc.main: Destroying... [id=vpc-0c492d3dc4556f3f1]
+aws_vpc.main: Destruction complete after 1s
+
+Destroy complete! Resources: 82 destroyed.
+terraform destroy complete
+DESTROY_EXIT=0

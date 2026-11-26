@@ -1,0 +1,166 @@
+# Deployed resources (2026-11-26T20:52:15Z) region=ap-southeast-2
+
+## terraform output
+alb_url = "http://voice-sales-agent-309012526.ap-southeast-2.elb.amazonaws.com"
+cloudfront_distribution_id = ""
+cluster = "voice-sales-agent"
+db_endpoint = "voice-sales-agent.cjkyou6iwjjs.ap-southeast-2.rds.amazonaws.com"
+ecr_registry = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com"
+ecr_repositories = {
+  "bff" = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/voice-sales-agent/bff"
+  "conversation" = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/voice-sales-agent/conversation"
+  "dashboard" = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/voice-sales-agent/dashboard"
+  "demo-shop" = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/voice-sales-agent/demo-shop"
+  "mock-shopify" = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/voice-sales-agent/mock-shopify"
+  "otel-collector" = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/voice-sales-agent/otel-collector"
+  "recommender" = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/voice-sales-agent/recommender"
+  "scraper" = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/voice-sales-agent/scraper"
+}
+redis_endpoint = "voice-sales-agent.2auimy.0001.apse2.cache.amazonaws.com"
+region = "ap-southeast-2"
+services = [
+  "bff",
+  "conversation",
+  "dashboard",
+  "demo-shop",
+  "mock-shopify",
+  "otel-collector",
+  "recommender",
+  "scraper",
+]
+widget_bucket = "voice-sales-agent-widget-9255036a"
+widget_cdn_url = "http://voice-sales-agent-309012526.ap-southeast-2.elb.amazonaws.com/shop/widget.js"
+
+## ECS services
+------------------------------------------------------------------------------------------------------------------------------------------------------
+|                                                                  DescribeServices                                                                  |
++---------+-------------+-----------------+----------+-----------------------------------------------------------------------------------------------+
+| desired | launchType  |      name       | running  |                                        taskDefinition                                         |
++---------+-------------+-----------------+----------+-----------------------------------------------------------------------------------------------+
+|  1      |  FARGATE    |  scraper        |  1       |  arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-scraper:1          |
+|  1      |  FARGATE    |  dashboard      |  1       |  arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-dashboard:1        |
+|  1      |  FARGATE    |  conversation   |  1       |  arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-conversation:1     |
+|  1      |  FARGATE    |  mock-shopify   |  1       |  arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-mock-shopify:1     |
+|  1      |  FARGATE    |  demo-shop      |  1       |  arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-demo-shop:1        |
+|  1      |  FARGATE    |  bff            |  1       |  arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-bff:1              |
+|  1      |  FARGATE    |  otel-collector |  1       |  arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-otel-collector:1   |
+|  1      |  FARGATE    |  recommender    |  1       |  arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-recommender:1      |
++---------+-------------+-----------------+----------+-----------------------------------------------------------------------------------------------+
+
+## RDS
+---------------------------------------------
+|            DescribeDBInstances            |
++---------------------+---------------------+
+|  class              |  db.t4g.micro       |
+|  deletionProtection |  False              |
+|  engine             |  postgres           |
+|  id                 |  voice-sales-agent  |
+|  multiAz            |  False              |
+|  public             |  False              |
+|  status             |  available          |
+|  version            |  17.9               |
++---------------------+---------------------+
+
+## ElastiCache
+----------------------------------
+|      DescribeCacheClusters     |
++----------+---------------------+
+|  engine  |  redis              |
+|  id      |  voice-sales-agent  |
+|  node    |  cache.t4g.micro    |
+|  nodes   |  1                  |
+|  status  |  available          |
+|  version |  7.1.0              |
++----------+---------------------+
+
+## ALB
+----------------------------------------------------------------------------
+|                           DescribeLoadBalancers                          |
++--------+-----------------------------------------------------------------+
+|  dns   |  voice-sales-agent-309012526.ap-southeast-2.elb.amazonaws.com   |
+|  name  |  voice-sales-agent                                              |
+|  scheme|  internet-facing                                                |
+|  state |  active                                                         |
+|  type  |  application                                                    |
++--------+-----------------------------------------------------------------+
+
+## CloudFront
+(no CloudFront distribution: account is not verified for CloudFront; widget.js is served via the ALB)
+
+## ECR
+voice-sales-agent/otel-collector
+voice-sales-agent/recommender
+voice-sales-agent/scraper
+voice-sales-agent/dashboard
+voice-sales-agent/demo-shop
+voice-sales-agent/bff
+voice-sales-agent/conversation
+voice-sales-agent/mock-shopify
+
+## NAT gateways (must be none)
+
+## all resources tagged Project=voice-sales-agent (resourcegroupstaggingapi)
+arn:aws:ec2:ap-southeast-2:<ACCOUNT_ID>:internet-gateway/igw-03d69dc6647c952ac
+arn:aws:ec2:ap-southeast-2:<ACCOUNT_ID>:route-table/rtb-0441aa702c32bcf4c
+arn:aws:ec2:ap-southeast-2:<ACCOUNT_ID>:security-group/sg-07b5a43eed17f5047
+arn:aws:ec2:ap-southeast-2:<ACCOUNT_ID>:security-group/sg-086cdbcae14f08db6
+arn:aws:ec2:ap-southeast-2:<ACCOUNT_ID>:security-group/sg-0b80a60b39e34cdd3
+arn:aws:ec2:ap-southeast-2:<ACCOUNT_ID>:security-group/sg-0d61232807e37926f
+arn:aws:ec2:ap-southeast-2:<ACCOUNT_ID>:subnet/subnet-074dc9dbcee769f8a
+arn:aws:ec2:ap-southeast-2:<ACCOUNT_ID>:subnet/subnet-07ad6cd0a74d813d7
+arn:aws:ec2:ap-southeast-2:<ACCOUNT_ID>:vpc/vpc-0c492d3dc4556f3f1
+arn:aws:ecr:ap-southeast-2:<ACCOUNT_ID>:repository/voice-sales-agent/bff
+arn:aws:ecr:ap-southeast-2:<ACCOUNT_ID>:repository/voice-sales-agent/conversation
+arn:aws:ecr:ap-southeast-2:<ACCOUNT_ID>:repository/voice-sales-agent/dashboard
+arn:aws:ecr:ap-southeast-2:<ACCOUNT_ID>:repository/voice-sales-agent/demo-shop
+arn:aws:ecr:ap-southeast-2:<ACCOUNT_ID>:repository/voice-sales-agent/mock-shopify
+arn:aws:ecr:ap-southeast-2:<ACCOUNT_ID>:repository/voice-sales-agent/otel-collector
+arn:aws:ecr:ap-southeast-2:<ACCOUNT_ID>:repository/voice-sales-agent/recommender
+arn:aws:ecr:ap-southeast-2:<ACCOUNT_ID>:repository/voice-sales-agent/scraper
+arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:cluster/voice-sales-agent
+arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/bff
+arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/conversation
+arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/dashboard
+arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/demo-shop
+arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/mock-shopify
+arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/otel-collector
+arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/recommender
+arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:service/voice-sales-agent/scraper
+arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-bff:1
+arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-conversation:1
+arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-dashboard:1
+arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-demo-shop:1
+arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-mock-shopify:1
+arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-otel-collector:1
+arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-recommender:1
+arn:aws:ecs:ap-southeast-2:<ACCOUNT_ID>:task-definition/voice-sales-agent-scraper:1
+arn:aws:elasticache:ap-southeast-2:<ACCOUNT_ID>:cluster:voice-sales-agent
+arn:aws:elasticache:ap-southeast-2:<ACCOUNT_ID>:subnetgroup:voice-sales-agent
+arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:listener-rule/app/voice-sales-agent/d3564ffbe7acffcd/a7d571922218ce38/8a6bc652a2ee64a4
+arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:listener-rule/app/voice-sales-agent/d3564ffbe7acffcd/a7d571922218ce38/95d61cde2ba393fb
+arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:listener-rule/app/voice-sales-agent/d3564ffbe7acffcd/a7d571922218ce38/defacb75a76a8f68
+arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:listener/app/voice-sales-agent/d3564ffbe7acffcd/a7d571922218ce38
+arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:loadbalancer/app/voice-sales-agent/d3564ffbe7acffcd
+arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:targetgroup/voice-sales-agent-bff/bcfb7d3ca7cc99c9
+arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:targetgroup/voice-sales-agent-dashboard/90631249adff8784
+arn:aws:elasticloadbalancing:ap-southeast-2:<ACCOUNT_ID>:targetgroup/voice-sales-agent-demo-shop/7b316915bd9e0b10
+arn:aws:logs:ap-southeast-2:<ACCOUNT_ID>:log-group:/voice-sales-agent/bff
+arn:aws:logs:ap-southeast-2:<ACCOUNT_ID>:log-group:/voice-sales-agent/conversation
+arn:aws:logs:ap-southeast-2:<ACCOUNT_ID>:log-group:/voice-sales-agent/dashboard
+arn:aws:logs:ap-southeast-2:<ACCOUNT_ID>:log-group:/voice-sales-agent/demo-shop
+arn:aws:logs:ap-southeast-2:<ACCOUNT_ID>:log-group:/voice-sales-agent/mock-shopify
+arn:aws:logs:ap-southeast-2:<ACCOUNT_ID>:log-group:/voice-sales-agent/otel-collector
+arn:aws:logs:ap-southeast-2:<ACCOUNT_ID>:log-group:/voice-sales-agent/recommender
+arn:aws:logs:ap-southeast-2:<ACCOUNT_ID>:log-group:/voice-sales-agent/scraper
+arn:aws:rds:ap-southeast-2:<ACCOUNT_ID>:db:voice-sales-agent
+arn:aws:rds:ap-southeast-2:<ACCOUNT_ID>:subgrp:voice-sales-agent
+arn:aws:s3:::voice-sales-agent-widget-9255036a
+arn:aws:servicediscovery:ap-southeast-2:<ACCOUNT_ID>:namespace/ns-wgig3e22nvrdjxhs
+arn:aws:servicediscovery:ap-southeast-2:<ACCOUNT_ID>:service/srv-6hh6ftutcxzdgkdh
+arn:aws:servicediscovery:ap-southeast-2:<ACCOUNT_ID>:service/srv-a7uzvk6pgmrjte2f
+arn:aws:servicediscovery:ap-southeast-2:<ACCOUNT_ID>:service/srv-f2flwtjvwhw2ppha
+arn:aws:servicediscovery:ap-southeast-2:<ACCOUNT_ID>:service/srv-nmi5ysr46n6s43bv
+arn:aws:servicediscovery:ap-southeast-2:<ACCOUNT_ID>:service/srv-nz7b76nmil7xp2az
+arn:aws:servicediscovery:ap-southeast-2:<ACCOUNT_ID>:service/srv-s2eetlwczwbwwdjl
+arn:aws:servicediscovery:ap-southeast-2:<ACCOUNT_ID>:service/srv-teyfqvrjv4yltyrz
+arn:aws:servicediscovery:ap-southeast-2:<ACCOUNT_ID>:service/srv-xkmeap6sqvcravpp

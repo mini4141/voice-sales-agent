@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="42.185345">
+<testsuite name="demo-story.spec.ts" timestamp="2026-11-26T20:42:45.966Z" hostname="" tests="2" failures="0" skipped="0" time="34.333" errors="0">
+<testcase name="demo story in text mode, then the dashboard funnel" classname="demo-story.spec.ts" time="21.825">
+</testcase>
+<testcase name="voice mode: mic button feeds a transcript into the conversation" classname="demo-story.spec.ts" time="12.508">
+</testcase>
+</testsuite>
+</testsuites>

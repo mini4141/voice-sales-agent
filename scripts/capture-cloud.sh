@@ -19,13 +19,16 @@ RAW="$P/screenshots/raw"
 echo "== X-Ray trace (rendered from CLI JSON) =="
 START=$(date -u -d '-90 minutes' +%FT%TZ 2>/dev/null || date -u -v-90M +%FT%TZ)
 END=$(date -u +%FT%TZ)
-IDS=$(aws xray get-trace-summaries --start-time "$START" --end-time "$END" --filter-expression 'service("bff")' \
+IDS=$(aws xray get-trace-summaries --start-time "$START" --end-time "$END" --filter-expression 'service("bff") AND service("conversation") AND service("recommender")' \
   --query 'TraceSummaries[].Id' --output text | tr '\t' '\n' | head -40)
-BEST=""; BESTN=0
+BEST=""; BESTN=0; BESTSCORE=0
 for id in $IDS; do
-  n=$(aws xray batch-get-traces --trace-ids "$id" --query 'Traces[0].Segments[].Document' --output text | grep -o '"name": *"[a-z-]*"' | grep -oE '"(bff|conversation|recommender|scraper)"' | sort -u | wc -l)
-  [ "$n" -gt "$BESTN" ] && { BEST=$id; BESTN=$n; }
-  [ "$BESTN" -ge 3 ] && break
+  doc=$(aws xray batch-get-traces --trace-ids "$id" --query 'Traces[0].Segments[].Document' --output text)
+  n=$(echo "$doc" | grep -oE '"name": *"(bff|conversation|recommender|scraper)"' | sort -u | wc -l)
+  score=$n
+  echo "$doc" | grep -q '"name": *"conversation"' && score=$((n + 10)) # prefer the chat-message trace
+  [ "$score" -gt "$BESTSCORE" ] && { BEST=$id; BESTN=$n; BESTSCORE=$score; }
+  [ "$BESTSCORE" -ge 13 ] && break
 done
 if [ -n "$BEST" ]; then
   aws xray batch-get-traces --trace-ids "$BEST" --output json | redact > "$P/logs/xray-trace.json"
@@ -67,7 +70,9 @@ cat > .local/widget.json <<EOF
 {"width":900,"height":380,"start":"-PT90M","title":"ECS CPUUtilization by service (cluster $CLUSTER)","view":"timeSeries","stat":"Average","period":60,
  "metrics":[["AWS/ECS","CPUUtilization","ClusterName","$CLUSTER","ServiceName","bff"],["...","conversation"],["...","recommender"],["...","scraper"],["...","dashboard"]]}
 EOF
-aws cloudwatch get-metric-widget-image --metric-widget file://.local/widget.json --query MetricWidgetImage --output text | base64 -d > "$P/screenshots/04-cloudwatch-ecs-cpu.png" 2>/dev/null || echo "metric widget failed"
+aws cloudwatch get-metric-widget-image --metric-widget file://.local/widget.json --query MetricWidgetImage --output text \
+  | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>require('fs').writeFileSync(process.argv[1],Buffer.from(s.trim(),'base64')))" "$P/screenshots/04-cloudwatch-ecs-cpu.png" \
+  || echo "metric widget failed"
 
 echo "== resources.txt =="
 {
@@ -79,7 +84,7 @@ aws ecs describe-services --cluster "$CLUSTER" --services $(aws ecs list-service
 echo; echo "## RDS"; aws rds describe-db-instances --query 'DBInstances[].{id:DBInstanceIdentifier,class:DBInstanceClass,engine:Engine,version:EngineVersion,multiAz:MultiAZ,public:PubliclyAccessible,status:DBInstanceStatus,deletionProtection:DeletionProtection}' --output table
 echo; echo "## ElastiCache"; aws elasticache describe-cache-clusters --query 'CacheClusters[].{id:CacheClusterId,engine:Engine,version:EngineVersion,node:CacheNodeType,nodes:NumCacheNodes,status:CacheClusterStatus}' --output table
 echo; echo "## ALB"; aws elbv2 describe-load-balancers --query 'LoadBalancers[].{name:LoadBalancerName,scheme:Scheme,type:Type,dns:DNSName,state:State.Code}' --output table
-echo; echo "## CloudFront"; aws cloudfront get-distribution --id "$CF_ID" --query 'Distribution.{id:Id,domain:DomainName,status:Status,enabled:DistributionConfig.Enabled}' --output table
+echo; echo "## CloudFront"; [ -n "$CF_ID" ] && aws cloudfront get-distribution --id "$CF_ID" --query 'Distribution.{id:Id,domain:DomainName,status:Status,enabled:DistributionConfig.Enabled}' --output table || echo "(no CloudFront distribution: account is not verified for CloudFront; widget.js is served via the ALB)"
 echo; echo "## ECR"; aws ecr describe-repositories --query "repositories[?starts_with(repositoryName, '$PROJECT/')].repositoryName" --output text | tr '\t' '\n'
 echo; echo "## NAT gateways (must be none)"; aws ec2 describe-nat-gateways --filter Name=tag:Project,Values=$PROJECT --query "NatGateways[?State!='deleted'].NatGatewayId" --output text
 echo; echo "## all resources tagged Project=$PROJECT (resourcegroupstaggingapi)"

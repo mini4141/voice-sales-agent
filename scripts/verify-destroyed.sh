@@ -40,7 +40,10 @@ for attempt in 1 2 3 4 5 6; do
     id=${arn##*[/:]}
     case "$arn" in
       *:ecs:*:cluster/*)         aws ecs describe-clusters --clusters "$arn" --query "clusters[?status!='INACTIVE'].clusterArn" --output text | grep -q . && REAL="$REAL $arn" ;;
-      *:rds:*:db:*)              aws rds describe-db-instances --db-instance-identifier "$id" >/dev/null 2>&1 && REAL="$REAL $arn" ;;
+      *:ecs:*:service/*)         cl=$(echo "$arn" | awk -F/ '{print $2}')
+                                 aws ecs describe-services --cluster "$cl" --services "$arn" --query "services[?status!='INACTIVE'].serviceArn" --output text 2>/dev/null | grep -q . && REAL="$REAL $arn" ;;
+      *:ecs:*:task-definition/*) aws ecs describe-task-definition --task-definition "$arn" --query taskDefinition.status --output text 2>/dev/null | grep -qx ACTIVE && REAL="$REAL $arn" ;; # INACTIVE definitions are not billable
+      *:rds:*:db:*)             aws rds describe-db-instances --db-instance-identifier "$id" >/dev/null 2>&1 && REAL="$REAL $arn" ;;
       *:elasticache:*:cluster:*) aws elasticache describe-cache-clusters --cache-cluster-id "$id" >/dev/null 2>&1 && REAL="$REAL $arn" ;;
       *:cloudfront::*)           aws cloudfront get-distribution --id "$id" >/dev/null 2>&1 && REAL="$REAL $arn" ;;
       *:elasticloadbalancing:*)  aws elbv2 describe-load-balancers --load-balancer-arns "$arn" >/dev/null 2>&1 && REAL="$REAL $arn" ;;

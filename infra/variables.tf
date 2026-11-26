@@ -36,3 +36,9 @@ variable "tts_provider" {
   type    = string
   default = "polly"
 }
+
+variable "enable_cdn" {
+  description = "Create the CloudFront distribution for widget.js (false when the account is not allowed to)"
+  type        = bool
+  default     = true
+}

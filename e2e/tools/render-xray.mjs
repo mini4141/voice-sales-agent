@@ -19,9 +19,10 @@ for (const seg of trace.Segments) {
 rows.sort((a, b) => a.start - b.start || a.depth - b.depth);
 const t0 = Math.min(...rows.map((r) => r.start));
 const t1 = Math.max(...rows.map((r) => r.end));
-const services = [...new Set(rows.filter((r) => r.depth === 0).map((r) => r.service))];
+const known = new Set(["bff", "conversation", "recommender", "scraper"]);
+const services = [...new Set(rows.filter((r) => known.has(r.service)).map((r) => r.service))];
 const palette = ["#1f6f4a", "#5b6fb5", "#b5703a", "#8a5bb5", "#b54a4a"];
-const color = Object.fromEntries(services.map((s, i) => [s, palette[i % palette.length]]));
+const color = new Proxy(Object.fromEntries(services.map((s, i) => [s, palette[i % palette.length]])), { get: (t, k) => t[k] ?? "#888" });
 const pct = (v) => (((v - t0) / (t1 - t0 || 1)) * 100).toFixed(2);
 
 const html = `<!doctype html><meta charset="utf-8"><style>

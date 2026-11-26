@@ -1,0 +1,12 @@
+
+Running 2 tests using 1 worker
+
+  ok 1 tests\demo-story.spec.ts:6:1 › demo story in text mode, then the dashboard funnel (21.8s)
+  ok 2 tests\demo-story.spec.ts:83:1 › voice mode: mic button feeds a transcript into the conversation (12.5s)
+
+  2 passed (42.2s)
+
+To open last HTML report run:
+[36m[39m
+[36m  pnpm exec playwright show-report ..\proof\phase2-cloud\tests\playwright-report[39m
+[36m[39m

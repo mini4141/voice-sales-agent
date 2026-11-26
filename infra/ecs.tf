@@ -10,7 +10,7 @@ resource "aws_service_discovery_private_dns_namespace" "ns" {
 locals {
   registry  = "${data.aws_caller_identity.me.account_id}.dkr.ecr.${var.region}.amazonaws.com"
   alb_url   = "http://${aws_lb.main.dns_name}"
-  widget_cf = "https://${aws_cloudfront_distribution.widget.domain_name}/widget.js"
+  widget_cf = var.enable_cdn ? "https://${one(aws_cloudfront_distribution.widget[*].domain_name)}/widget.js" : "${local.alb_url}/shop/widget.js"
   db_url    = "postgres://vsa:${random_password.db.result}@${aws_db_instance.pg.address}:5432/vsa?sslmode=require"
   redis_url = "redis://${aws_elasticache_cluster.redis.cache_nodes[0].address}:6379/0"
   otlp      = "http://otel-collector.vsa.local:4318"

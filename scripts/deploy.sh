@@ -30,10 +30,11 @@ fi
 EMBED_PROVIDER_CLOUD=${EMBED_PROVIDER_CLOUD:-hash}
 TFVARS=(-var "llm_provider=$LLM_PROVIDER_CLOUD" -var "embed_provider=$EMBED_PROVIDER_CLOUD" -var "image_tag=$TAG")
 [ -z "${BEDROCK_MODEL_ID:-}" ] || TFVARS+=(-var "bedrock_model_id=$BEDROCK_MODEL_ID")
+[ "${ENABLE_CDN:-}" != false ] || TFVARS+=(-var "enable_cdn=false") # skip the CloudFront attempt on accounts that are not verified for it
 
 echo "== 1/6 terraform init + ECR repositories =="
 terraform -chdir=infra init -input=false >/dev/null
-terraform -chdir=infra apply -input=false -auto-approve -target=aws_ecr_repository.repo "${TFVARS[@]}" | tail -3
+terraform -chdir=infra apply -input=false -auto-approve -target=aws_ecr_repository.repo -target=aws_cloudfront_origin_access_control.widget "${TFVARS[@]}" | tail -3
 
 echo "== 2/6 build and push images (linux/amd64) =="
 aws ecr get-login-password | docker login --username AWS --password-stdin "$REGISTRY" >/dev/null
@@ -50,7 +51,17 @@ push mock-shopify -f mocks/shopify/Dockerfile .
 push otel-collector -f observability/Dockerfile.adot .
 
 echo "== 3/6 terraform apply (full stack; RDS + ElastiCache + CloudFront take several minutes) =="
-terraform -chdir=infra apply -input=false -auto-approve "${TFVARS[@]}" | tail -15
+# CloudFront may be unavailable for new accounts ("account must be verified"): fall back to serving widget.js through the ALB.
+terraform -chdir=infra apply -input=false -auto-approve "${TFVARS[@]}" 2>&1 | tee .local/tf-apply.log | tail -15
+if [ "${PIPESTATUS[0]}" -ne 0 ]; then
+  if grep -q "must be verified before you can add new CloudFront" .local/tf-apply.log; then
+    echo "CloudFront is not available for this account; re-applying with enable_cdn=false (widget.js served via the ALB)"
+    TFVARS+=(-var "enable_cdn=false")
+    terraform -chdir=infra apply -input=false -auto-approve "${TFVARS[@]}" | tail -15
+  else
+    echo "terraform apply failed"; exit 1
+  fi
+fi
 ALB=$(tf_out alb_url); BUCKET=$(tf_out widget_bucket); CDN=$(tf_out widget_cdn_url); CLUSTER=$(tf_out cluster)
 
 echo "== 4/6 publish widget.js to S3 (served by CloudFront) =="

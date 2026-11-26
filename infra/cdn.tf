@@ -1,4 +1,5 @@
 # Widget CDN: S3 (private, force-destroyable) behind CloudFront with Origin Access Control.
+# enable_cdn=false is used when the account cannot create CloudFront distributions; the widget is then served by the demo-shop through the ALB.
 resource "aws_s3_bucket" "widget" {
   bucket        = "${var.project}-widget-${random_id.suffix.hex}"
   force_destroy = true
@@ -13,6 +14,7 @@ resource "aws_s3_bucket_public_access_block" "widget" {
 }
 
 resource "aws_cloudfront_origin_access_control" "widget" {
+  count                             = var.enable_cdn ? 1 : 0
   name                              = "${var.project}-widget-${random_id.suffix.hex}"
   origin_access_control_origin_type = "s3"
   signing_behavior                  = "always"
@@ -20,6 +22,7 @@ resource "aws_cloudfront_origin_access_control" "widget" {
 }
 
 resource "aws_cloudfront_distribution" "widget" {
+  count       = var.enable_cdn ? 1 : 0
   enabled     = true
   comment     = "${var.project} widget CDN"
   price_class = "PriceClass_100"
@@ -27,7 +30,7 @@ resource "aws_cloudfront_distribution" "widget" {
   origin {
     domain_name              = aws_s3_bucket.widget.bucket_regional_domain_name
     origin_id                = "s3-widget"
-    origin_access_control_id = aws_cloudfront_origin_access_control.widget.id
+    origin_access_control_id = aws_cloudfront_origin_access_control.widget[0].id
   }
 
   default_cache_behavior {
@@ -46,6 +49,7 @@ resource "aws_cloudfront_distribution" "widget" {
 }
 
 data "aws_iam_policy_document" "widget_bucket" {
+  count = var.enable_cdn ? 1 : 0
   statement {
     actions   = ["s3:GetObject"]
     resources = ["${aws_s3_bucket.widget.arn}/*"]
@@ -56,12 +60,13 @@ data "aws_iam_policy_document" "widget_bucket" {
     condition {
       test     = "StringEquals"
       variable = "AWS:SourceArn"
-      values   = [aws_cloudfront_distribution.widget.arn]
+      values   = [one(aws_cloudfront_distribution.widget[*].arn)]
     }
   }
 }
 
 resource "aws_s3_bucket_policy" "widget" {
+  count  = var.enable_cdn ? 1 : 0
   bucket = aws_s3_bucket.widget.id
-  policy = data.aws_iam_policy_document.widget_bucket.json
+  policy = data.aws_iam_policy_document.widget_bucket[0].json
 }

@@ -5,9 +5,9 @@ Resume from the first unticked item. Phases: see CLAUDE.md §5.
 ## Phases
 - [x] Phase 0 scaffold
 - [x] Phase 1 local (build, tests green, CI green, proof)
-- [ ] Phase 2 AWS showcase (deploy, cloud proof)
-- [ ] Phase 3 destroy + verify-destroyed
-- [ ] Phase 4 write-up (docs/PORTFOLIO.md)
+- [x] Phase 2 AWS showcase (deploy, cloud proof; Bedrock + CloudFront blocked by account, see DECISIONS)
+- [x] Phase 3 destroy + verify-destroyed (ALL CLEAR)
+- [x] Phase 4 write-up (docs/PORTFOLIO.md)
 
 ## Phase 0
 - [x] .gitignore, .gitattributes, .env.example, docs/DECISIONS.md, docs/AI_USAGE.md
@@ -39,19 +39,19 @@ Resume from the first unticked item. Phases: see CLAUDE.md §5.
 - [x] scripts/test-all.sh green; CI green on main; proof/README.md index complete
 
 ## Phase 2 proof (SPECS §10)
-- [ ] screenshots 01-cloud-widget-bedrock, 02-cloud-funnel, 03-xray-trace
-- [ ] logs/bedrock-converse-sample.json, logs/polly-sample.txt, resources.txt
-- [ ] tests/playwright-cloud/
+- [x] screenshots 01-cloud-widget-bedrock, 02-cloud-funnel, 03-xray-trace
+- [x] logs/bedrock-converse-sample.json, logs/polly-sample.txt, resources.txt
+- [x] tests/playwright-cloud/
 
 ## Phase 3 (SPECS §11)
-- [ ] terraform destroy; verify-destroyed (no ECS cluster, ALB, RDS, ElastiCache, CloudFront, S3 buckets)
+- [x] terraform destroy; verify-destroyed (no ECS cluster, ALB, RDS, ElastiCache, CloudFront, S3 buckets)
 
 ## Phase 4
-- [ ] docs/PORTFOLIO.md, README final, everything pushed
+- [x] docs/PORTFOLIO.md, README final, everything pushed
 
 ## Definition of done (CLAUDE.md §12)
-- [ ] Every stack item used in running code
-- [ ] Phase 1 proof complete, tests green locally + CI
-- [ ] Phase 2 proof complete
-- [ ] Phase 3 destroyed + verified
-- [ ] PORTFOLIO.md + README written, pushed
+- [x] Every stack item used in running code
+- [x] Phase 1 proof complete, tests green locally + CI
+- [x] Phase 2 proof complete
+- [x] Phase 3 destroyed + verified
+- [x] PORTFOLIO.md + README written, pushed

@@ -1,0 +1,5 @@
+provider=polly
+audio_url prefix=data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU
+mp3 bytes=15308
+mp3 header (hex)=494433 (ID3/MPEG frame)
+ok: synthesized by Amazon Polly neural voice

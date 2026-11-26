@@ -1,0 +1,18 @@
+verify-destroyed: project=voice-sales-agent region=ap-southeast-2 profile=voice-sales-agent-deployer at 2026-11-26T21:04:29Z
+OK    none: ECS clusters
+OK    none: ALBs
+OK    none: target groups
+OK    none: RDS instances
+OK    none: ElastiCache clusters
+OK    none: CloudFront distributions
+OK    none: S3 buckets
+OK    none: ECR repositories
+OK    none: NAT gateways (any not deleted)
+OK    none: VPCs tagged Project
+OK    none: Cloud Map namespaces
+OK    none: CloudWatch log groups
+OK    none: IAM roles
+-- resource groups tagging API (Project=voice-sales-agent); may lag for a few minutes after deletion, so each hit is confirmed directly --
+OK    tagging API only lists stale (already deleted) entries: 17
+OK    nothing billable tagged Project=voice-sales-agent
+RESULT: ALL CLEAR (nothing billable left)
