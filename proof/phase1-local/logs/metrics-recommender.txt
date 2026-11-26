@@ -1,0 +1,7 @@
+http_requests_total{code="200",route="GET /metrics",service="recommender"} 315
+http_requests_total{code="200",route="GET /products",service="recommender"} 47
+http_requests_total{code="200",route="GET /products/{id}",service="recommender"} 3
+http_requests_total{code="200",route="POST /index",service="recommender"} 13
+http_requests_total{code="200",route="POST /recommend",service="recommender"} 674
+recommender_cache_total{result="hit"} 300
+recommender_cache_total{result="miss"} 37

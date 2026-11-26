@@ -1,0 +1,23 @@
+ Container voice-sales-agent-bff-run-f59e9ec2a1a8 Creating 
+ Container voice-sales-agent-bff-run-f59e9ec2a1a8 Created 
+
+BFF aggregation
+  starts a crawl by calling the scraper with the service token, then aggregates job + catalogue
+  verifies the Shopify webhook HMAC before forwarding to the scraper
+
+Auth
+  signs up, sets an HttpOnly JWT cookie and logs in
+  rejects protected endpoints without a token
+  encrypts the Shopify token at rest
+
+Merchant scoping
+  does not let merchant B read merchant A analytics or conversations
+
+Widget API
+  serves config to an allow-listed origin with CORS headers
+  blocks origins that are not on the merchant allow-list
+  starts a conversation through the Go conversation service
+
+Finished in 0.89342 seconds (files took 2.13 seconds to load)
+9 examples, 0 failures
+

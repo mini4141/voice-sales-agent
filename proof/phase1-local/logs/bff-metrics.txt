@@ -1,0 +1,15 @@
+http_requests_total{service="bff",route="/healthz(.:format)",code="200"} 3.0
+http_requests_total{service="bff",route="/api/auth/signup(.:format)",code="201"} 8.0
+http_requests_total{service="bff",route="/api/merchant(.:format)",code="200"} 48.0
+http_requests_total{service="bff",route="/api/merchant/crawl(.:format)",code="202"} 10.0
+http_requests_total{service="bff",route="/w/:key/conversations(.:format)",code="201"} 41.0
+http_requests_total{service="bff",route="/w/:key/conversations/:id/messages(.:format)",code="200"} 342.0
+http_requests_total{service="bff",route="/api/merchant/products(.:format)",code="200"} 9.0
+http_requests_total{service="bff",route="/w/:key/config(.:format)",code="200"} 6.0
+http_requests_total{service="bff",route="/w/:key/cart/:id(.:format)",code="200"} 3.0
+http_requests_total{service="bff",route="/api/analytics/funnel(.:format)",code="200"} 3.0
+http_requests_total{service="bff",route="/api/conversations(.:format)",code="200"} 3.0
+http_requests_total{service="bff",route="/api/conversations/:id(.:format)",code="200"} 3.0
+http_requests_total{service="bff",route="/api/auth/login(.:format)",code="200"} 5.0
+http_requests_total{service="bff",route="/api/webhooks/shopify(.:format)",code="200"} 3.0
+http_requests_total{service="bff",route="/api/auth/signup(.:format)",code="422"} 2.0

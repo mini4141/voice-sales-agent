@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="2" failures="0" errors="0" time="0.068652">
+    <testsuite name="src/widget.test.tsx" timestamp="2026-11-26T19:49:06.588Z" hostname="DESKTOP-LSTSC86" tests="2" failures="0" errors="0" skipped="0" time="0.068652">
+        <testcase classname="src/widget.test.tsx" name="widget store &gt; streams a reply with cards and adds a product to the cart" time="0.0039637">
+        </testcase>
+        <testcase classname="src/widget.test.tsx" name="ProductCard &gt; renders title and price and calls onAdd" time="0.0627387">
+        </testcase>
+    </testsuite>
+</testsuites>

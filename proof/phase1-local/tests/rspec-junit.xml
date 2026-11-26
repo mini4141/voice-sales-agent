@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="rspec" tests="9" skipped="0" failures="0" errors="0" time="0.893418" timestamp="2026-11-26T19:48:56+00:00" hostname="cba8e1752baa">
+<properties>
+<property name="seed" value="46985"/>
+</properties>
+<testcase classname="spec.requests.aggregation_spec" name="BFF aggregation starts a crawl by calling the scraper with the service token, then aggregates job + catalogue" file="./spec/requests/aggregation_spec.rb" time="0.627255"></testcase>
+<testcase classname="spec.requests.aggregation_spec" name="BFF aggregation verifies the Shopify webhook HMAC before forwarding to the scraper" file="./spec/requests/aggregation_spec.rb" time="0.011001"></testcase>
+<testcase classname="spec.requests.auth_spec" name="Auth signs up, sets an HttpOnly JWT cookie and logs in" file="./spec/requests/auth_spec.rb" time="0.026586"></testcase>
+<testcase classname="spec.requests.auth_spec" name="Auth rejects protected endpoints without a token" file="./spec/requests/auth_spec.rb" time="0.003395"></testcase>
+<testcase classname="spec.requests.auth_spec" name="Auth encrypts the Shopify token at rest" file="./spec/requests/auth_spec.rb" time="0.061863"></testcase>
+<testcase classname="spec.requests.merchant_scoping_spec" name="Merchant scoping does not let merchant B read merchant A analytics or conversations" file="./spec/requests/merchant_scoping_spec.rb" time="0.123972"></testcase>
+<testcase classname="spec.requests.widget_spec" name="Widget API serves config to an allow-listed origin with CORS headers" file="./spec/requests/widget_spec.rb" time="0.012854"></testcase>
+<testcase classname="spec.requests.widget_spec" name="Widget API blocks origins that are not on the merchant allow-list" file="./spec/requests/widget_spec.rb" time="0.009842"></testcase>
+<testcase classname="spec.requests.widget_spec" name="Widget API starts a conversation through the Go conversation service" file="./spec/requests/widget_spec.rb" time="0.011975"></testcase>
+</testsuite>

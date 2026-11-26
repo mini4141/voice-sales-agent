@@ -1,0 +1,17 @@
+# DATABASE_URL (set in compose, CI and ECS) overrides the database name below.
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
+
+development:
+  <<: *default
+  database: vsa
+
+test:
+  <<: *default
+  database: vsa_test
+
+production:
+  <<: *default
+  database: vsa

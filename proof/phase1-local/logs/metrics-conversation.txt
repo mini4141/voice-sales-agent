@@ -1,0 +1,11 @@
+agent_tool_calls_total{tool="add_to_cart_button"} 3
+agent_tool_calls_total{tool="get_cart"} 4
+agent_tool_calls_total{tool="recommend"} 337
+agent_tool_calls_total{tool="search_products"} 337
+agent_tool_calls_total{tool="start_checkout"} 4
+http_requests_total{code="200",route="GET /metrics",service="conversation"} 306
+http_requests_total{code="200",route="POST /conversations/{id}/cart",service="conversation"} 3
+http_requests_total{code="200",route="POST /conversations/{id}/messages",service="conversation"} 342
+http_requests_total{code="201",route="POST /conversations",service="conversation"} 41
+llm_latency_seconds_sum{provider="mock"} 0.052232186999999965
+llm_latency_seconds_count{provider="mock"} 1024

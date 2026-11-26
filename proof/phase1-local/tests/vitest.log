@@ -1,0 +1,20 @@
+
+[1m[46m RUN [49m[22m [36mv3.2.3 [39m[90mC:/Users/ThinkPad/Pictures/mmvie-v2/reqs/10-voice-sales-agent/web/widget[39m
+
+ [32m✓[39m src/widget.test.tsx[2m > [22mwidget store[2m > [22mstreams a reply with cards and adds a product to the cart[32m 4[2mms[22m[39m
+ [32m✓[39m src/widget.test.tsx[2m > [22mProductCard[2m > [22mrenders title and price and calls onAdd[32m 63[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 02:49:01
+[2m   Duration [22m 5.49s[2m (transform 136ms, setup 656ms, collect 676ms, tests 69ms, environment 2.85s, prepare 615ms)[22m
+
+JUNIT report written to C:/Users/ThinkPad/Pictures/mmvie-v2/reqs/10-voice-sales-agent/proof/phase1-local/tests/vitest-junit.xml
+$ tsc --noEmit && vite build
+[36mvite v6.3.5 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 34 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[36mwidget.js  [39m[1m[2m196.36 kB[22m[1m[22m[2m │ gzip: 62.50 kB[22m
+[32m✓ built in 1.50s[39m

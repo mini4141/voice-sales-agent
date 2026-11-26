@@ -1,0 +1,337 @@
+{"time":"2026-11-26T19:25:32.20736474Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:f53e3527823a5702","query":"I need a light tent for two people under 30000 yen"}
+{"time":"2026-11-26T19:27:48.697962463Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:2:ebece70bd0099e77","query":"I need a light tent for two people under ¥30,000"}
+{"time":"2026-11-26T19:27:58.058998672Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:3:71eb0f516751a120","query":"show me a warm sleeping bag"}
+{"time":"2026-11-26T19:32:49.272646102Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:32:49.758281886Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:32:50.247332504Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:32:50.683798005Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:32:51.12995512Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:32:51.579721899Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:32:52.058343588Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:32:52.494949811Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:32:52.960939125Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:32:53.413950811Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:32:53.883763123Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:32:54.35085781Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:32:54.817045155Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:32:55.249077164Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:32:55.695025246Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:32:56.140720648Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:32:56.581868966Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:32:57.049242876Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:32:57.495700521Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:32:57.918210386Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:32:58.384964711Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:32:58.857852076Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:32:59.348617089Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:32:59.820727748Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:33:00.310628243Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:33:01.092504125Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:33:01.572652985Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:33:02.052024011Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:33:02.503198002Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:33:02.937619699Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:33:03.392018531Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:33:03.853077976Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:33:04.342601449Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:33:04.782555652Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:33:05.248580629Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:33:05.70634371Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:33:06.160867822Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:33:06.604054993Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:33:07.097179194Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:33:07.526064294Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:33:07.982968451Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:33:08.447179965Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:33:08.935828719Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:33:09.373578002Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:33:09.827088867Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:33:10.248711015Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:33:10.73295123Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:33:11.227214696Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:33:11.73734896Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:33:12.203928458Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:33:12.648216553Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:33:13.124034674Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:33:13.596528786Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:33:14.055154475Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:33:14.517116575Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:33:14.959500179Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:33:15.399666844Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:33:15.855753145Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:33:16.31690202Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:33:16.774488151Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:33:17.250241361Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:33:17.72519755Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:33:18.199097477Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:33:18.665280924Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:33:19.134896695Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:33:19.58061931Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:33:20.016769608Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:33:20.506110532Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:33:20.960206845Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:33:21.409692437Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:33:21.907920851Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:33:22.380631474Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:33:22.910211891Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:33:23.373640864Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:33:23.8521869Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:33:24.277089647Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:33:24.699883065Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:33:25.129322021Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:33:25.571217026Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:33:26.003536133Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:33:26.488951744Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:33:26.985413682Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:33:27.492820631Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:33:27.927345584Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:33:28.388203062Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:33:28.827561549Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:33:29.248119671Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:33:29.707305485Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:33:30.158023263Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:33:30.627150345Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:33:31.09750332Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:33:31.621145799Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:33:32.155500268Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:33:32.604256737Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:33:33.052413611Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:33:33.483802542Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:33:33.930053016Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:33:34.381462703Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:33:34.817705799Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:33:35.255255101Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:39:44.053326956Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:39:44.572827999Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:39:45.068535537Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:39:45.530009291Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:39:45.984399184Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:39:46.42367615Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:39:46.881456807Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:39:47.351207252Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:39:47.812169252Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:39:48.256321742Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:39:48.73046546Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:39:49.228399938Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:39:49.718618185Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:39:50.164230833Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:39:50.640019428Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:39:51.089319073Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:39:51.532876699Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:39:51.982204247Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:39:52.43428009Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:39:52.873573504Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:39:53.340168521Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:39:53.798279132Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:39:54.288489971Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:39:54.74170766Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:39:55.191515085Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:39:55.611036676Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:39:56.040821863Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:39:56.47172507Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:39:56.900875489Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:39:57.35130408Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:39:57.853875738Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:39:58.324599296Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:39:58.804144096Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:39:59.300503391Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:39:59.823990783Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:40:00.289384672Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:40:00.748936631Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:40:01.204804467Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:40:01.65725166Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:40:02.134328552Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:40:02.593680237Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:40:03.089121634Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:40:03.574112085Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:40:04.017366358Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:40:04.461075276Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:40:04.910348252Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:40:05.354027568Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:40:05.80816873Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:40:06.255348896Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:40:06.679757983Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:40:07.145354992Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:40:07.624268635Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:40:08.131809244Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:40:08.582506262Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:40:09.058659622Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:40:09.488008959Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:40:09.949075318Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:40:10.388474066Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:40:10.865159208Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:40:11.317346097Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:40:11.825338011Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:40:12.307779246Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:40:12.785190875Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:40:13.242131037Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:40:13.687576013Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:40:14.104877899Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:40:14.539942225Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:40:14.976087781Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:40:15.416512053Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:40:15.840319722Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:40:16.290623285Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:40:16.774401229Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:40:17.29077121Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:40:17.787048599Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:40:18.252583267Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:40:18.68249661Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:40:19.130517858Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:40:19.59212416Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:40:20.059306464Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:40:20.491407022Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:40:20.955797825Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:40:21.456230812Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:40:21.956242539Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:40:22.412271839Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:40:22.88714255Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:40:23.347055608Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:40:23.767439881Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:40:24.233066561Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:40:24.673980718Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:40:25.092814829Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:40:25.564668025Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:40:26.02049523Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:40:26.489614486Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:40:26.921795455Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:40:27.363855851Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:40:27.815296911Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:40:28.240526217Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:40:28.744597713Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:40:29.199027545Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:40:29.663158981Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:46:42.192760832Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:46:42.663880432Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:46:43.140966043Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:46:43.594803482Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:46:44.058240665Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:46:44.493427578Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:46:45.020503253Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:46:45.465890484Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:46:45.902905715Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:46:46.333720007Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:46:46.799827409Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:46:47.315862467Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:46:47.854721147Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:46:48.309596009Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:46:48.774324247Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:46:49.23322909Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:46:49.657238665Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:46:50.097491231Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:46:50.550183441Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:46:50.972854367Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:46:51.429267208Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:46:51.90965753Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:46:52.409789342Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:46:52.85652746Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:46:53.31267357Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:46:53.735781847Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:46:54.154820953Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:46:54.598880261Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:46:55.053171355Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:46:55.505617336Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:46:55.983796701Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:46:56.452466663Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:46:56.922880328Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:46:57.353635671Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:46:57.797742352Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:46:58.231920547Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:46:58.659155953Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:46:59.104442051Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:46:59.552893363Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:46:59.979135271Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:47:00.437523869Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:47:00.897335208Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:47:01.390503059Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:47:01.86892523Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:47:02.349705451Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:47:02.797905538Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:47:03.263296331Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:47:03.730904344Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:47:04.16216525Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:47:04.589147231Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:47:05.062590323Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:47:05.568051449Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:47:06.085163968Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:47:06.526720974Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:47:06.982190774Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:47:07.418961567Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:47:07.86225156Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:47:08.308908714Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:47:08.76265813Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:47:09.206144043Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:47:09.677096806Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:47:10.158209459Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:47:10.645531679Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:47:11.102638555Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:47:11.568459667Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:47:12.017416668Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:47:12.474454037Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:47:12.923842084Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:47:13.391016556Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:47:13.839832676Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:47:14.321812458Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:47:14.793168234Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:47:15.283193529Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:47:15.737566879Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:47:16.201724539Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:47:16.633671645Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:47:17.06420419Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:47:17.50509071Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:47:17.994963988Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:47:18.457141723Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:47:18.910347341Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:47:19.380840319Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:47:19.849669209Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:47:20.282219584Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:47:20.74264522Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:47:21.162943904Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:47:21.59049046Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:47:22.030649313Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:47:22.464355535Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:47:22.892114183Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:47:23.376607857Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:47:23.841788744Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:47:24.307291068Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:47:24.753419597Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:47:25.212343475Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:47:25.653558448Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:47:26.100762398Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:47:26.539070542Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:47:26.969987248Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:47:27.388111105Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:49:27.860955063Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:5:ebece70bd0099e77","query":"I need a light tent for two people under ¥30,000"}
+{"time":"2026-11-26T19:49:36.240336385Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:6:71eb0f516751a120","query":"show me a warm sleeping bag"}
+{"time":"2026-11-26T19:49:57.391617323Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:8:ebece70bd0099e77","query":"I need a light tent for two people under ¥30,000"}
+{"time":"2026-11-26T19:50:06.343449648Z","level":"INFO","msg":"cache","service":"recommender","result":"miss","key":"rec:9:71eb0f516751a120","query":"show me a warm sleeping bag"}
+{"time":"2026-11-26T19:50:18.772946204Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:50:19.230298943Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:50:19.712451272Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:50:20.146212557Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:50:20.612204368Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:50:21.045456297Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:50:21.483681585Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:50:21.955781582Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:50:22.505133469Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:50:22.977343779Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:50:23.429527237Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:50:23.907203062Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:50:24.390094373Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:50:24.819805104Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:50:25.289392619Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:50:25.73289639Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:50:26.159323973Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:50:26.61739066Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:50:27.075630365Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:50:27.514875627Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}
+{"time":"2026-11-26T19:50:27.957692173Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:a9dd027a1ac2cc80","query":"light tent for two"}
+{"time":"2026-11-26T19:50:28.431494353Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:f569f643aae1b8ca","query":"warm sleeping bag"}
+{"time":"2026-11-26T19:50:28.902270508Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:e5859644a2107759","query":"backpack for a long trek"}
+{"time":"2026-11-26T19:50:29.380149026Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:cb2327252bf56ae2","query":"ultralight stove"}
+{"time":"2026-11-26T19:50:29.865295627Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:7683fbbee1f2ef61","query":"rain jacket"}
+{"time":"2026-11-26T19:50:30.291213455Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:3b04756e05e6a3d9","query":"headlamp for night hiking"}
+{"time":"2026-11-26T19:50:30.726383278Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:2bbcbaad9b0c0b69","query":"trekking poles"}
+{"time":"2026-11-26T19:50:31.198407567Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:51fd3a352d3f73e4","query":"water filter"}
+{"time":"2026-11-26T19:50:31.653360719Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:05ea6cf1c5b9e0ee","query":"camp chair"}
+{"time":"2026-11-26T19:50:32.115541655Z","level":"INFO","msg":"cache","service":"recommender","result":"hit","key":"rec:1:25a74cc0ccf41a23","query":"first aid kit"}

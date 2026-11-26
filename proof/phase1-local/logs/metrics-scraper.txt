@@ -1,0 +1,8 @@
+http_requests_total{code="200",route="GET /merchants/{mid}/job",service="scraper"} 26
+http_requests_total{code="200",route="GET /metrics",service="scraper"} 306
+http_requests_total{code="200",route="POST /webhooks/products-update",service="scraper"} 3
+http_requests_total{code="202",route="POST /jobs",service="scraper"} 10
+http_requests_total{code="404",route="GET /merchants/{mid}/job",service="scraper"} 12
+scraper_products_total{source="crawl"} 280
+scraper_products_total{source="shopify"} 120
+scraper_products_total{source="webhook"} 3

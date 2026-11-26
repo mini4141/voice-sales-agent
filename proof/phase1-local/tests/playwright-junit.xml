@@ -1,0 +1,18 @@
+<testsuites id="" name="" tests="4" failures="0" skipped="0" errors="0" time="26.636560000000003">
+<testsuite name="demo-story.spec.ts" timestamp="2026-11-26T19:49:49.701Z" hostname="" tests="2" failures="0" skipped="0" time="15.162" errors="0">
+<testcase name="demo story in text mode, then the dashboard funnel" classname="demo-story.spec.ts" time="7.718">
+</testcase>
+<testcase name="voice mode: mic button feeds a transcript into the conversation" classname="demo-story.spec.ts" time="7.444">
+</testcase>
+</testsuite>
+<testsuite name="observability.spec.ts" timestamp="2026-11-26T19:49:49.701Z" hostname="" tests="2" failures="0" skipped="0" time="9.182" errors="0">
+<testcase name="jaeger shows a single trace across 3+ services" classname="observability.spec.ts" time="1.921">
+<system-out>
+<![CDATA[trace 3a31907562cdac739601c65529b42bc6: conversation, recommender, bff (19 spans)
+]]>
+</system-out>
+</testcase>
+<testcase name="prometheus has agent tool, LLM latency and cache hit-ratio metrics" classname="observability.spec.ts" time="7.261">
+</testcase>
+</testsuite>
+</testsuites>

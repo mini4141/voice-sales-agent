@@ -1,0 +1,12 @@
+bff	Up 25 minutes
+conversation	Up 25 minutes
+dashboard	Up 25 minutes
+demo-shop	Up 25 minutes
+jaeger	Up 25 minutes
+mock-shopify	Up 25 minutes
+otel-collector	Up 25 minutes
+postgres	Up 39 minutes (healthy)
+prometheus	Up 25 minutes
+recommender	Up 25 minutes
+redis	Up 39 minutes (healthy)
+scraper	Up 25 minutes

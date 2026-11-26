@@ -1,0 +1,93 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+# CI builds and tests only: it never holds AWS credentials.
+permissions:
+  contents: read
+
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+          cache-dependency-path: services/go.sum
+      - name: vet + unit tests (recommender ranking, agent loop with mock LLM, scraper fixture)
+        working-directory: services
+        run: go vet ./... && go test ./... -count=1
+      - name: vet mock shopify
+        working-directory: mocks/shopify
+        run: go vet ./...
+
+  rspec:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.0-pg17
+        env: { POSTGRES_USER: vsa, POSTGRES_PASSWORD: vsa, POSTGRES_DB: vsa_test }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U vsa" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      RAILS_ENV: test
+      DATABASE_URL: postgres://vsa:vsa@localhost:5432/vsa_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+          working-directory: bff
+      - name: migrate + RSpec
+        working-directory: bff
+        run: |
+          bundle exec rails db:migrate
+          bundle exec rspec --format documentation --format RspecJunitFormatter --out rspec-junit.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: rspec-junit, path: bff/rspec-junit.xml }
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: "12.3.4" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - name: widget (Vitest + library build)
+        working-directory: web/widget
+        run: pnpm install --frozen-lockfile && pnpm test && pnpm build
+      - name: dashboard (typecheck + production build)
+        working-directory: web/dashboard
+        run: pnpm install --frozen-lockfile && pnpm typecheck && pnpm build
+
+  e2e:
+    runs-on: ubuntu-latest
+    needs: [go, rspec, web]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: "12.3.4" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - name: start the full stack (Docker Compose, mock LLM)
+        run: SKIP_SEED=1 bash scripts/dev-up.sh
+      - name: Playwright e2e (demo story + voice) and Shopify smoke
+        working-directory: e2e
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm exec playwright install --with-deps chromium
+          PROOF_DIR=../proof/ci pnpm exec playwright test
+      - run: node scripts/smoke-shopify.mjs
+      - name: compose logs on failure
+        if: failure()
+        run: docker compose logs --no-color --tail 80
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: playwright-report, path: proof/ci/tests }

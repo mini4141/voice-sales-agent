@@ -1,0 +1,113 @@
+name: voice-sales-agent
+
+x-go-env: &go-env
+  SERVICE_TOKEN: ${SERVICE_TOKEN:-dev-service-token-change-me}
+  DATABASE_URL: postgres://vsa:vsa@postgres:5432/vsa?sslmode=disable
+  REDIS_URL: redis://redis:6379/0
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+  OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+  AWS_REGION: ${AWS_REGION:-ap-southeast-2}
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.0-pg17
+    environment: { POSTGRES_USER: vsa, POSTGRES_PASSWORD: vsa, POSTGRES_DB: vsa }
+    ports: ["127.0.0.1:${PORT_POSTGRES:-55433}:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./observability/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U vsa -d vsa"], interval: 3s, timeout: 3s, retries: 20 }
+
+  redis:
+    image: redis:7.4-alpine
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 3s, timeout: 3s, retries: 20 }
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    environment: { COLLECTOR_OTLP_ENABLED: "true" }
+    ports: ["127.0.0.1:16686:16686"]
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.111.0
+    command: ["--config=/etc/otel/config.yaml"]
+    volumes: ["./observability/otel-collector.yaml:/etc/otel/config.yaml:ro"]
+    depends_on: [jaeger]
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    volumes: ["./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["127.0.0.1:9090:9090"]
+
+  scraper:
+    build: { context: ./services, args: { SERVICE: scraper } }
+    environment:
+      <<: *go-env
+      RECOMMENDER_URL: http://recommender:8082
+      SHOPIFY_API_BASE: http://mock-shopify:8089
+      SHOPIFY_PAGE_SIZE: "50"
+    depends_on: { postgres: { condition: service_healthy }, redis: { condition: service_healthy } }
+
+  recommender:
+    build: { context: ./services, args: { SERVICE: recommender } }
+    environment:
+      <<: *go-env
+      EMBED_PROVIDER: ${EMBED_PROVIDER:-hash}
+    depends_on: { postgres: { condition: service_healthy }, redis: { condition: service_healthy }, bff: { condition: service_started } }
+
+  conversation:
+    build: { context: ./services, args: { SERVICE: conversation } }
+    environment:
+      <<: *go-env
+      RECOMMENDER_URL: http://recommender:8082
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      TTS_PROVIDER: ${TTS_PROVIDER:-browser}
+      CHECKOUT_BASE_URL: http://localhost:${PORT_DEMO_SHOP:-8088}
+    depends_on: { postgres: { condition: service_healthy }, redis: { condition: service_healthy }, bff: { condition: service_started } }
+
+  bff:
+    build: ./bff
+    environment:
+      <<: *go-env
+      RAILS_ENV: production
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE:-dev-secret-key-base-0123456789abcdef0123456789abcdef0123456789abcdef}
+      JWT_SECRET: ${JWT_SECRET:-dev-jwt-secret-change-me}
+      AR_ENC_PRIMARY_KEY: ${AR_ENC_PRIMARY_KEY:-dev-primary-key-change-me}
+      AR_ENC_DETERMINISTIC_KEY: ${AR_ENC_DETERMINISTIC_KEY:-dev-deterministic-key-change-me}
+      AR_ENC_KEY_DERIVATION_SALT: ${AR_ENC_KEY_DERIVATION_SALT:-dev-salt-change-me}
+      SHOPIFY_WEBHOOK_SECRET: ${SHOPIFY_WEBHOOK_SECRET:-dev-shopify-webhook-secret}
+      SCRAPER_URL: http://scraper:8081
+      RECOMMENDER_URL: http://recommender:8082
+      CONVERSATION_URL: http://conversation:8083
+      TTS_PROVIDER: ${TTS_PROVIDER:-browser}
+      RATE_AUTH: "300"
+      RATE_WIDGET: "600"
+    ports: ["127.0.0.1:${PORT_BFF:-3101}:3000"]
+    depends_on: { postgres: { condition: service_healthy }, redis: { condition: service_healthy } }
+
+  dashboard:
+    build: { context: ./web/dashboard, args: { BASE_PATH: "" } }
+    environment:
+      BFF_URL: http://bff:3000
+      PORT: "3000"
+    ports: ["127.0.0.1:${PORT_DASHBOARD:-3100}:3000"]
+    depends_on: [bff]
+
+  demo-shop:
+    build: { context: ., dockerfile: mocks/demo-shop/Dockerfile }
+    environment:
+      PUBLIC_BASE: http://localhost:${PORT_DEMO_SHOP:-8088}
+      API_BASE: http://localhost:${PORT_BFF:-3101}
+      WIDGET_SRC: http://localhost:${PORT_DEMO_SHOP:-8088}/widget.js
+    ports: ["127.0.0.1:${PORT_DEMO_SHOP:-8088}:80"]
+
+  mock-shopify:
+    build: { context: ., dockerfile: mocks/shopify/Dockerfile }
+    environment:
+      PORT: "8089"
+      STORE_BASE: http://localhost:${PORT_DEMO_SHOP:-8088}
+      WEBHOOK_URL: http://bff:3000/api/webhooks/shopify
+      SHOPIFY_WEBHOOK_SECRET: ${SHOPIFY_WEBHOOK_SECRET:-dev-shopify-webhook-secret}
+    ports: ["127.0.0.1:${PORT_SHOPIFY:-8089}:8089"]
+
+volumes:
+  pgdata:

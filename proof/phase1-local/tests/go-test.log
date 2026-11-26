@@ -1,0 +1,24 @@
+=== RUN   TestAgentScriptedDialogueCallsToolsInOrder
+2026/11/27 02:48:33 INFO tool_call tool=search_products args="map[filters:map[max_price:30000] query:I need a light tent for two people under ¥30,000]" conversation_id=c1
+2026/11/27 02:48:33 INFO tool_call tool=recommend args="map[context:I need a light tent for two people under ¥30,000 filters:map[max_price:30000]]" conversation_id=c1
+2026/11/27 02:48:33 INFO tool_call tool=add_to_cart args="map[product_id:11 qty:1]" conversation_id=c1
+2026/11/27 02:48:33 INFO tool_call tool=get_cart args=map[] conversation_id=c1
+2026/11/27 02:48:33 INFO tool_call tool=start_checkout args=map[] conversation_id=c1
+--- PASS: TestAgentScriptedDialogueCallsToolsInOrder (0.01s)
+PASS
+ok  	github.com/mini4141/voice-sales-agent/services/conversation	0.435s
+?   	github.com/mini4141/voice-sales-agent/services/internal/platform	[no test files]
+=== RUN   TestRerankRules
+--- PASS: TestRerankRules (0.00s)
+=== RUN   TestHashEmbeddingPrefersTents
+--- PASS: TestHashEmbeddingPrefersTents (0.00s)
+=== RUN   TestRerankMarginBoostBreaksTies
+--- PASS: TestRerankMarginBoostBreaksTies (0.00s)
+PASS
+ok  	github.com/mini4141/voice-sales-agent/services/recommender	0.409s
+=== RUN   TestParseJSONLDFixture
+--- PASS: TestParseJSONLDFixture (0.00s)
+=== RUN   TestParseHTMLFallback
+--- PASS: TestParseHTMLFallback (0.00s)
+PASS
+ok  	github.com/mini4141/voice-sales-agent/services/scraper	0.421s

@@ -1,0 +1,11 @@
+{
+  "name": "voice-sales-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "playwright test" },
+  "devDependencies": {
+    "@playwright/test": "1.53.1",
+    "@types/node": "24.0.3",
+    "typescript": "5.8.3"
+  }
+}

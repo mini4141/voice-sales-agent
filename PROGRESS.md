@@ -1,0 +1,57 @@
+# PROGRESS
+
+Resume from the first unticked item. Phases: see CLAUDE.md §5.
+
+## Phases
+- [x] Phase 0 scaffold
+- [ ] Phase 1 local (build, tests green, CI green, proof)
+- [ ] Phase 2 AWS showcase (deploy, cloud proof)
+- [ ] Phase 3 destroy + verify-destroyed
+- [ ] Phase 4 write-up (docs/PORTFOLIO.md)
+
+## Phase 0
+- [x] .gitignore, .gitattributes, .env.example, docs/DECISIONS.md, docs/AI_USAGE.md
+- [x] README.md
+- [x] CI workflow
+
+## Coverage matrix (SPECS §2)
+- [ ] Own a key domain: scraper + Shopify import, conversation engine, widget/dashboard
+- [ ] End-to-end full stack: widget -> Rails BFF -> Go -> Postgres/Redis (trace screenshot)
+- [ ] Go backend + Rails BFF (tests)
+- [ ] React TS widget (Zustand) + dashboard (Jotai)
+- [ ] Microservices: 3 Go services + BFF, service tokens, timeouts
+- [ ] DB optimisation: HNSW, composite indexes, docs/db-performance.md, Redis cache
+- [ ] CI/CD: GitHub Actions
+- [ ] Monitoring: OTel traces, Prometheus, JSON logs
+- [ ] Security: JWT, merchant scoping, encrypted secrets, CORS allow-list, rate limiting
+- [ ] Business metric: conversion funnel dashboard
+- [ ] SSR (Next.js), Jotai/Zustand, observability, docs/AI_USAGE.md
+- [ ] Voice + chat, recommendations, Shopify integration, scraping engine
+
+## Features (SPECS §5)
+- [ ] F1 onboarding  - [ ] F2 scraper+Shopify  - [ ] F3 recommender  - [ ] F4 conversation
+- [ ] F5 widget      - [ ] F6 analytics        - [ ] F7 observability
+
+## Phase 1 proof (SPECS §9)
+- [ ] tests/: go, rspec, vitest, Playwright reports
+- [ ] screenshots 01-onboarding, 02-crawl-progress, 03-products, 04-widget-recommendations, 05-widget-cart, 06-funnel, 07-transcript, 08-jaeger-trace
+- [ ] logs/agent-tool-calls.log, logs/cache-hits.log, docs/db-performance.md with real EXPLAIN output
+- [ ] scripts/test-all.sh green; CI green on main; proof/README.md index complete
+
+## Phase 2 proof (SPECS §10)
+- [ ] screenshots 01-cloud-widget-bedrock, 02-cloud-funnel, 03-xray-trace
+- [ ] logs/bedrock-converse-sample.json, logs/polly-sample.txt, resources.txt
+- [ ] tests/playwright-cloud/
+
+## Phase 3 (SPECS §11)
+- [ ] terraform destroy; verify-destroyed (no ECS cluster, ALB, RDS, ElastiCache, CloudFront, S3 buckets)
+
+## Phase 4
+- [ ] docs/PORTFOLIO.md, README final, everything pushed
+
+## Definition of done (CLAUDE.md §12)
+- [ ] Every stack item used in running code
+- [ ] Phase 1 proof complete, tests green locally + CI
+- [ ] Phase 2 proof complete
+- [ ] Phase 3 destroyed + verified
+- [ ] PORTFOLIO.md + README written, pushed

@@ -1,0 +1,46 @@
+                                       Table "public.products"
+   Column    |           Type           | Collation | Nullable |               Default                
+-------------+--------------------------+-----------+----------+--------------------------------------
+ id          | bigint                   |           | not null | nextval('products_id_seq'::regclass)
+ merchant_id | bigint                   |           | not null | 
+ external_id | text                     |           | not null | 
+ title       | text                     |           | not null | 
+ description | text                     |           | not null | ''::text
+ price_minor | bigint                   |           | not null | 
+ currency    | character varying(3)     |           | not null | 'JPY'::character varying
+ category    | text                     |           |          | 
+ in_stock    | boolean                  |           | not null | true
+ url         | text                     |           |          | 
+ image_url   | text                     |           |          | 
+ embedding   | vector(1024)             |           |          | 
+ created_at  | timestamp with time zone |           | not null | now()
+ updated_at  | timestamp with time zone |           | not null | now()
+Indexes:
+    "products_pkey" PRIMARY KEY, btree (id)
+    "index_products_on_embedding_hnsw" hnsw (embedding vector_cosine_ops)
+    "index_products_on_merchant_id_and_in_stock" btree (merchant_id, in_stock)
+    "products_merchant_id_external_id_key" UNIQUE CONSTRAINT, btree (merchant_id, external_id)
+Foreign-key constraints:
+    "products_merchant_id_fkey" FOREIGN KEY (merchant_id) REFERENCES merchants(id) ON DELETE CASCADE
+
+                                         List of relations
+ Schema |                       Name                        | Type  | Owner |        Table         
+--------+---------------------------------------------------+-------+-------+----------------------
+ public | ar_internal_metadata_pkey                         | index | vsa   | ar_internal_metadata
+ public | conversations_pkey                                | index | vsa   | conversations
+ public | index_conversations_on_merchant_id_and_started_at | index | vsa   | conversations
+ public | index_merchants_on_shop_url                       | index | vsa   | merchants
+ public | index_merchants_on_widget_key                     | index | vsa   | merchants
+ public | index_messages_on_conversation_id                 | index | vsa   | messages
+ public | index_products_on_embedding_hnsw                  | index | vsa   | products
+ public | index_products_on_merchant_id_and_in_stock        | index | vsa   | products
+ public | index_users_on_email                              | index | vsa   | users
+ public | index_users_on_merchant_id                        | index | vsa   | users
+ public | merchants_pkey                                    | index | vsa   | merchants
+ public | messages_pkey                                     | index | vsa   | messages
+ public | products_merchant_id_external_id_key              | index | vsa   | products
+ public | products_pkey                                     | index | vsa   | products
+ public | schema_migrations_pkey                            | index | vsa   | schema_migrations
+ public | users_pkey                                        | index | vsa   | users
+(16 rows)
+

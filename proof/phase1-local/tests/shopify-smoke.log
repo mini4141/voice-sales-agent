@@ -1,0 +1,5 @@
+seeded merchant 4 (shopify): 40 products indexed, widget key wk_2ad12eeeba1a567698ff
+shopify import: 40 products, TrailLite price before = 19999
+webhook fired via mock Shopify -> Rails -> scraper: {"webhook_status":200,"product":1,"price":19999.00}
+TrailLite price after webhook = 19999
+SHOPIFY SMOKE OK: both paths produce products, webhook updated a price
