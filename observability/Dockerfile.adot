@@ -1,0 +1,4 @@
+# build context: repo root
+FROM public.ecr.aws/aws-observability/aws-otel-collector:v0.43.1
+COPY observability/adot-config.yaml /etc/adot-config.yaml
+CMD ["--config=/etc/adot-config.yaml"]

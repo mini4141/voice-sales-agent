@@ -1,0 +1,18 @@
+# ADOT collector for ECS: receives OTLP/HTTP from every service and exports traces to AWS X-Ray.
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+processors:
+  batch:
+    timeout: 2s
+exporters:
+  awsxray:
+    region: ${env:AWS_REGION}
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [awsxray]
